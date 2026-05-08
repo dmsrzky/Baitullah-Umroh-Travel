@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Pesan paket umroh Baitullah Travel – formulir pendaftaran mudah, cepat, dan aman." />
+    <title>Pesan Paket Umroh – Baitullah Travel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ── Layout ── */
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: var(--space-8);
+            align-items: start;
+        }
+
+        /* ── Step Progress Bar ── */
+        .booking-step-bar {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: var(--space-8);
+        }
+
+        /* connecting line behind all dots */
+        .booking-step-bar::before {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: calc(100% / 8);
+            right: calc(100% / 8);
+            height: 2px;
+            background: var(--clr-gray-100);
+            z-index: 0;
+        }
+
+        .bstep {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bstep-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--clr-gray-100);
+            color: var(--clr-text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .bstep.active .bstep-dot {
+            background: var(--clr-emerald);
+            color: #fff;
+            border-color: var(--clr-emerald);
+            box-shadow: 0 0 0 4px var(--clr-emerald-pale);
+        }
+
+        .bstep.done .bstep-dot {
+            background: var(--clr-emerald);
+            color: #fff;
+            border-color: var(--clr-emerald);
+        }
+
+        .bstep-label {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--clr-text-muted);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .bstep.active .bstep-label {
+            color: var(--clr-emerald);
+            font-weight: 700;
+        }
+
+        .bstep.done .bstep-label {
+            color: var(--clr-emerald);
+        }
+
+        /* progress fill overlay */
+        .bstep-line-fill {
+            position: absolute;
+            top: 18px;
+            left: calc(100% / 8);
+            height: 2px;
+            background: var(--clr-emerald);
+            z-index: 0;
+            transition: width 0.4s ease;
+        }
+
+        /* ── Form Steps ── */
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        /* ── Form Card ── */
+        .form-card {
+            background: var(--clr-white);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--clr-gray-100);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            animation: stepFadeIn 0.35s ease forwards;
+        }
+
+        @keyframes stepFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-card-header {
+            background: linear-gradient(135deg, var(--clr-emerald-dk), var(--clr-emerald));
+            padding: 1.25rem 1.75rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .form-card-header-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .form-card-body {
+            padding: 1.75rem;
+        }
+
+        /* ── Form Grid ── */
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-grid-2 .span-2 {
+            grid-column: span 2;
+        }
+
+        /* ── Nav Buttons ── */
+        .step-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--clr-gray-100);
+            gap: 0.75rem;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: none;
+            border: 1.5px solid var(--clr-gray-200);
+            border-radius: 99px;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--clr-text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-back:hover {
+            border-color: var(--clr-emerald);
+            color: var(--clr-emerald);
+        }
+
+        /* ── Pilgrim Counter ── */
+        .pilgrim-counter {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            border: 1.5px solid var(--clr-gray-100);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1rem;
+        }
+
+        .counter-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--clr-gray-50);
+            border: 1px solid var(--clr-gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--dur-fast);
+            color: var(--clr-navy);
+            flex-shrink: 0;
+        }
+
+        .counter-btn:hover {
+            background: var(--clr-emerald);
+            color: #fff;
+            border-color: var(--clr-emerald);
+        }
+
+        .counter-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .counter-num {
+            font-family: var(--font-numeric);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--clr-navy);
+            min-width: 36px;
+            text-align: center;
+        }
+
+        .counter-label {
+            font-size: 0.82rem;
+            color: var(--clr-text-muted);
+            flex: 1;
+        }
+
+        /* ── Payment Methods ── */
+        .pay-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
+
+        .pay-method {
+            border: 1.5px solid var(--clr-gray-100);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--dur-fast);
+        }
+
+        .pay-method:hover {
+            border-color: var(--clr-emerald);
+        }
+
+        .pay-method.selected {
+            border-color: var(--clr-emerald);
+            background: var(--clr-emerald-pale);
+        }
+
+        .pay-method-icon {
+            font-size: 1.4rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .pay-method-name {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--clr-navy);
+        }
+
+        /* ── Checkbox ── */
+        .form-checkbox-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            cursor: pointer;
+        }
+
+        .form-checkbox {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 1.5px solid var(--clr-gray-200);
+            accent-color: var(--clr-emerald);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .form-checkbox-label {
+            font-size: 0.84rem;
+            color: var(--clr-text-secondary);
+            line-height: 1.55;
+        }
+
+        .form-checkbox-label a {
+            color: var(--clr-emerald);
+            text-decoration: underline;
+        }
+
+        /* ── Step 4 Confirmation ── */
+        .confirm-summary {
+            background: var(--clr-off-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--clr-gray-100);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+
+        .confirm-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid var(--clr-gray-100);
+            font-size: 0.88rem;
+        }
+
+        .confirm-row:last-child {
+            border-bottom: none;
+        }
+
+        .confirm-label {
+            color: var(--clr-text-muted);
+        }
+
+        .confirm-value {
+            font-weight: 600;
+            color: var(--clr-navy);
+            text-align: right;
+            max-width: 60%;
+        }
+
+        /* ── RIGHT SIDEBAR — sticky with scroll ── */
+        .booking-sidebar {
+            position: sticky;
+            top: 90px;
+            max-height: calc(100vh - 110px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-5);
+            /* Custom scrollbar */
+            scrollbar-width: thin;
+            scrollbar-color: var(--clr-gray-200) transparent;
+        }
+
+        .booking-sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .booking-sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .booking-sidebar::-webkit-scrollbar-thumb {
+            background: var(--clr-gray-200);
+            border-radius: 99px;
+        }
+
+        /* Summary card */
+        .summary-card {
+            background: var(--clr-white);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--clr-gray-100);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .summary-header {
+            background: var(--clr-navy);
+            padding: var(--space-5) var(--space-6);
+            color: #fff;
+        }
+
+        .summary-body {
+            padding: var(--space-5) var(--space-6);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            padding: var(--space-2) 0;
+            border-bottom: 1px solid var(--clr-gray-100);
+        }
+
+        .summary-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .summary-row-label {
+            color: var(--clr-text-muted);
+        }
+
+        .summary-row-value {
+            font-weight: 600;
+            color: var(--clr-navy);
+        }
+
+        .summary-total {
+            background: var(--clr-emerald-pale);
+            border-radius: var(--radius-md);
+            padding: var(--space-4) var(--space-5);
+            margin-top: var(--space-4);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-total-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--clr-emerald);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .summary-total-price {
+            font-family: var(--font-numeric);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--clr-emerald);
+        }
+
+        /* Steps sidebar panel */
+        .steps-sidebar {
+            background: var(--clr-white);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--clr-gray-100);
+            box-shadow: var(--shadow-sm);
+            padding: var(--space-5) var(--space-6);
+            flex-shrink: 0;
+        }
+
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .step-item-sidebar {
+            display: flex;
+            gap: var(--space-4);
+            opacity: 0.4;
+            transition: opacity 0.3s;
+        }
+
+        .step-item-sidebar.active {
+            opacity: 1;
+        }
+
+        .step-item-sidebar.done {
+            opacity: 0.7;
+        }
+
+        .step-num-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--clr-emerald-pale);
+            color: var(--clr-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 0.88rem;
+            border: 2px solid var(--clr-emerald);
+            flex-shrink: 0;
+        }
+
+        .step-item-sidebar.done .step-num-circle {
+            background: var(--clr-emerald);
+            color: #fff;
+        }
+
+        /* Support box */
+        .support-box {
+            background: linear-gradient(135deg, var(--clr-navy), var(--clr-navy-md));
+            border-radius: var(--radius-lg);
+            padding: var(--space-5) var(--space-6);
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        /* Trust badges sidebar */
+        .trust-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .trust-list-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--clr-white);
+            border: 1px solid var(--clr-gray-100);
+            border-radius: var(--radius-md);
+            padding: 0.6rem 0.75rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--clr-navy);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .trust-list-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--clr-emerald-pale);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            color: var(--clr-emerald);
+        }
+
+        @media (max-width: 1024px) {
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-sidebar {
+                position: static;
+                max-height: none;
+                overflow: visible;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid-2 .span-2 {
+                grid-column: span 1;
+            }
+
+            .form-card-body {
+                padding: var(--space-5);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── Navbar ──────────────────────────────────────────── -->
+    <nav class="navbar scrolled">
+        <div class="container navbar-inner">
+            <a href="index.html" class="navbar-logo">
+                <div class="logo-icon">☪</div>
+                <div>
+                    <div class="logo-text">Baitullah Travel</div>
+                    <div class="logo-tagline">Premium Umroh & Spiritual Journey</div>
+                </div>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="index.html" class="nav-link">Beranda</a></li>
+                <li><a href="packages.html" class="nav-link">Paket</a></li>
+                <li><a href="testimonials.html" class="nav-link">Testimoni</a></li>
+                <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+                <li><a href="contact.html" class="nav-link">Kontak</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <a href="contact.html" class="btn btn-ghost btn-sm"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="booking.html" class="btn btn-primary btn-sm">Pesan Sekarang</a>
+                <button class="hamburger" aria-label="Toggle menu"
+                    aria-expanded="false"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-menu">
+        <a href="index.html" class="mobile-nav-link">Beranda</a>
+        <a href="packages.html" class="mobile-nav-link">Paket Umroh</a>
+        <a href="testimonials.html" class="mobile-nav-link">Testimoni</a>
+        <a href="about.html" class="mobile-nav-link">Tentang Kami</a>
+        <a href="contact.html" class="mobile-nav-link">Kontak</a>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:1rem;">
+            <a href="booking.html" class="btn btn-primary">Pesan Sekarang</a>
+            <a href="https://wa.me/6281234567890" class="btn btn-outline" target="_blank" rel="noopener"><i
+                    class="fab fa-whatsapp"></i> Chat WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- ══ PAGE HERO ══════════════════════════════════════════ -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb" style="margin-bottom:1.5rem;">
+                <a href="index.html">Beranda</a><span class="breadcrumb-sep">›</span>
+                <a href="packages.html">Paket</a><span class="breadcrumb-sep">›</span>
+                <span>Pemesanan</span>
+            </div>
+            <div style="max-width:580px;">
+                <div class="section-label" style="color:var(--clr-gold-lt);">Pendaftaran Online</div>
+                <h1
+                    style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);color:#fff;font-weight:300;margin-bottom:1rem;line-height:1.15;">
+                    Langkah Pertama<br>Menuju <em>Tanah Suci</em>
+                </h1>
+                <p style="color:rgba(255,255,255,0.75);font-size:1rem;line-height:1.75;max-width:50ch;">
+                    Isi formulir berikut langkah per langkah. Tim kami menghubungi Anda dalam 1×24 jam.
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.5rem;">
+                    <span
+                        style="display:inline-flex;align-items:center;gap:0.4rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:99px;padding:0.35rem 0.9rem;color:rgba(255,255,255,0.85);font-size:0.76rem;font-weight:600;">
+                        <i class="fa-solid fa-lock" style="color:var(--clr-gold-lt);"></i> Data Aman & Terenkripsi
+                    </span>
+                    <span
+                        style="display:inline-flex;align-items:center;gap:0.4rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:99px;padding:0.35rem 0.9rem;color:rgba(255,255,255,0.85);font-size:0.76rem;font-weight:600;">
+                        <i class="fa-solid fa-clock" style="color:var(--clr-gold-lt);"></i> Respons dalam 1×24 Jam
+                    </span>
+                    <span
+                        style="display:inline-flex;align-items:center;gap:0.4rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:99px;padding:0.35rem 0.9rem;color:rgba(255,255,255,0.85);font-size:0.76rem;font-weight:600;">
+                        <i class="fa-solid fa-shield-halved" style="color:var(--clr-gold-lt);"></i> Berizin Resmi
+                        Kemenag RI
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ STEP PROGRESS (outside layout, full width) ═════════ -->
+    <section style="padding-block:var(--space-6) 0;">
+        <div class="container">
+            <div class="booking-step-bar" id="stepProgress">
+                <!-- Progress fill line -->
+                <div class="bstep-line-fill" id="stepFill" style="width:0%;"></div>
+
+                <div class="bstep active" data-step="1">
+                    <div class="bstep-dot"><span class="bstep-num">1</span></div>
+                    <div class="bstep-label">Data Diri</div>
+                </div>
+                <div class="bstep" data-step="2">
+                    <div class="bstep-dot"><span class="bstep-num">2</span></div>
+                    <div class="bstep-label">Detail Paket</div>
+                </div>
+                <div class="bstep" data-step="3">
+                    <div class="bstep-dot"><span class="bstep-num">3</span></div>
+                    <div class="bstep-label">Pembayaran</div>
+                </div>
+                <div class="bstep" data-step="4">
+                    <div class="bstep-dot"><span class="bstep-num">4</span></div>
+                    <div class="bstep-label">Konfirmasi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ BOOKING FORM + SIDEBAR ═════════════════════════════ -->
+    <section class="section-py" style="padding-top:var(--space-6);">
+        <div class="container">
+            <div class="booking-layout">
+
+                <!-- ── LEFT: Multi-step form ── -->
+                <div>
+                    <form id="bookingForm" novalidate>
+
+                        <!-- ════ STEP 1: Data Diri ════ -->
+                        <div class="form-step active" id="step1">
+                            <div class="form-card">
+                                <div class="form-card-header">
+                                    <div class="form-card-header-icon">👤</div>
+                                    <div>
+                                        <div style="font-family:var(--font-heading);font-size:1rem;font-weight:600;">
+                                            Data Diri Jamaah Utama</div>
+                                        <div style="font-size:0.76rem;opacity:0.75;margin-top:2px;">Isi dengan data
+                                            sesuai KTP / Paspor</div>
+                                    </div>
+                                </div>
+                                <div class="form-card-body">
+                                    <div class="form-grid-2">
+                                        <div class="form-group span-2">
+                                            <label class="form-label" for="fullName">Nama Lengkap (sesuai Paspor)
+                                                <span>*</span></label>
+                                            <input type="text" id="fullName" name="name" class="form-input"
+                                                placeholder="Nama lengkap tanpa singkatan" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="phone">Nomor WhatsApp Aktif
+                                                <span>*</span></label>
+                                            <div style="position:relative;">
+                                                <span
+                                                    style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:0.85rem;color:var(--clr-text-muted);">🇮🇩
+                                                    +62</span>
+                                                <input type="tel" id="phone" name="phone" class="form-input"
+                                                    style="padding-left:4.5rem;" placeholder="812-3456-7890" required />
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="email">Alamat Email <span>*</span></label>
+                                            <input type="email" id="email" name="email" class="form-input"
+                                                placeholder="nama@email.com" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="city">Kota Asal <span>*</span></label>
+                                            <select id="city" name="city" class="form-select" required>
+                                                <option value="">-- Pilih Kota --</option>
+                                                <option>Jakarta</option>
+                                                <option>Surabaya</option>
+                                                <option>Bandung</option>
+                                                <option>Medan</option>
+                                                <option>Makassar</option>
+                                                <option>Semarang</option>
+                                                <option>Palembang</option>
+                                                <option>Yogyakarta</option>
+                                                <option>Denpasar</option>
+                                                <option>Balikpapan</option>
+                                                <option>Lainnya</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="gender">Jenis Kelamin <span>*</span></label>
+                                            <select id="gender" name="gender" class="form-select" required>
+                                                <option value="">-- Pilih --</option>
+                                                <option>Laki-laki</option>
+                                                <option>Perempuan</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="step-nav">
+                                        <div></div>
+                                        <button type="button" class="btn btn-primary" id="next1">
+                                            Lanjut: Detail Paket <i class="fa-solid fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ════ STEP 2: Detail Paket ════ -->
+                        <div class="form-step" id="step2">
+                            <div class="form-card">
+                                <div class="form-card-header"
+                                    style="background:linear-gradient(135deg,var(--clr-navy),var(--clr-navy-md));">
+                                    <div class="form-card-header-icon">🕌</div>
+                                    <div>
+                                        <div style="font-family:var(--font-heading);font-size:1rem;font-weight:600;">
+                                            Detail Paket & Keberangkatan</div>
+                                        <div style="font-size:0.76rem;opacity:0.75;margin-top:2px;">Pilih paket dan
+                                            jadwal yang sesuai</div>
+                                    </div>
+                                </div>
+                                <div class="form-card-body">
+                                    <div class="form-grid-2">
+                                        <div class="form-group span-2">
+                                            <label class="form-label" for="packageSelect">Pilih Paket Umroh
+                                                <span>*</span></label>
+                                            <select id="packageSelect" name="package" class="form-select" required>
+                                                <option value="">-- Pilih Paket --</option>
+                                                <option value="umroh-reguler">Umroh Reguler – 9 Hari (IDR 28 Jt)
+                                                </option>
+                                                <option value="umroh-vip">Umroh VIP – 12 Hari (IDR 45 Jt)</option>
+                                                <option value="umroh-ramadhan">Umroh Ramadhan – 14 Hari (IDR 52 Jt)
+                                                </option>
+                                                <option value="umroh-plus-turki">Umroh Plus Turki – 15 Hari (IDR 58 Jt)
+                                                </option>
+                                                <option value="paket-keluarga">Paket Keluarga – 10 Hari (IDR 26 Jt/org)
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Jumlah Jamaah <span>*</span></label>
+                                            <div class="pilgrim-counter">
+                                                <button type="button" class="counter-btn" id="btnMinus"
+                                                    disabled>−</button>
+                                                <div style="flex:1;text-align:center;">
+                                                    <div class="counter-num" id="pilgrimCount">1</div>
+                                                    <div class="counter-label">orang</div>
+                                                </div>
+                                                <button type="button" class="counter-btn" id="btnPlus">+</button>
+                                            </div>
+                                            <input type="hidden" id="pilgrimsHidden" name="pilgrims" value="1" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="departure">Bulan Keberangkatan
+                                                <span>*</span></label>
+                                            <select id="departure" name="departure" class="form-select" required>
+                                                <option value="">-- Pilih Bulan --</option>
+                                                <option>Januari 2025</option>
+                                                <option>Februari 2025</option>
+                                                <option>Maret 2025</option>
+                                                <option>April 2025</option>
+                                                <option>Mei 2025</option>
+                                                <option>Juni 2025</option>
+                                                <option>Juli 2025</option>
+                                                <option>Agustus 2025</option>
+                                                <option>September 2025</option>
+                                                <option>Oktober 2025</option>
+                                                <option>November 2025</option>
+                                                <option>Desember 2025</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="roomType">Tipe Kamar</label>
+                                            <select id="roomType" name="room_type" class="form-select">
+                                                <option value="">-- Pilih Tipe --</option>
+                                                <option value="quad">Quad (4 orang) – Hemat</option>
+                                                <option value="triple">Triple (3 orang)</option>
+                                                <option value="double">Double (2 orang)</option>
+                                                <option value="single">Single (1 orang) + Suplemen</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="referral">Kode Referral / Agen</label>
+                                            <input type="text" id="referral" name="referral" class="form-input"
+                                                placeholder="Opsional" />
+                                        </div>
+                                        <div class="form-group span-2">
+                                            <label class="form-label" for="notes">Permintaan Khusus / Catatan</label>
+                                            <textarea id="notes" name="notes" class="form-textarea" rows="3"
+                                                placeholder="Contoh: kursi roda, diet khusus, kamar lantai bawah, dll."></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="step-nav">
+                                        <button type="button" class="btn-back" id="back2">
+                                            <i class="fa-solid fa-arrow-left"></i> Kembali
+                                        </button>
+                                        <button type="button" class="btn btn-primary" id="next2">
+                                            Lanjut: Pembayaran <i class="fa-solid fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ════ STEP 3: Pembayaran ════ -->
+                        <div class="form-step" id="step3">
+                            <div class="form-card">
+                                <div class="form-card-header"
+                                    style="background:linear-gradient(135deg,var(--clr-gold-dk),var(--clr-gold));">
+                                    <div class="form-card-header-icon">💳</div>
+                                    <div>
+                                        <div
+                                            style="font-family:var(--font-heading);font-size:1rem;font-weight:600;color:var(--clr-navy);">
+                                            Metode Pembayaran</div>
+                                        <div style="font-size:0.76rem;color:rgba(15,30,58,0.65);margin-top:2px;">DP
+                                            minimal 30% dari total biaya paket</div>
+                                    </div>
+                                </div>
+                                <div class="form-card-body">
+                                    <p
+                                        style="font-size:0.85rem;color:var(--clr-text-secondary);margin-bottom:1.25rem;line-height:1.65;">
+                                        Pilih metode pembayaran. Detail rekening akan dikirimkan via WhatsApp setelah
+                                        konfirmasi.
+                                    </p>
+                                    <div class="pay-methods">
+                                        <div class="pay-method selected" data-method="transfer"
+                                            onclick="selectPayment(this)">
+                                            <div class="pay-method-icon">🏦</div>
+                                            <div class="pay-method-name">Transfer Bank</div>
+                                        </div>
+                                        <div class="pay-method" data-method="syariah" onclick="selectPayment(this)">
+                                            <div class="pay-method-icon">☪️</div>
+                                            <div class="pay-method-name">Bank Syariah</div>
+                                        </div>
+                                        <div class="pay-method" data-method="cicilan" onclick="selectPayment(this)">
+                                            <div class="pay-method-icon">📅</div>
+                                            <div class="pay-method-name">Cicilan 0%</div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="payment_method" id="paymentMethod" value="transfer" />
+                                    <div id="paymentInfo"
+                                        style="background:var(--clr-off-white);border-radius:var(--radius-md);padding:1rem 1.25rem;font-size:0.83rem;color:var(--clr-text-secondary);line-height:1.65;border:1px solid var(--clr-gray-100);margin-bottom:1.5rem;">
+                                        <strong style="color:var(--clr-navy);">Transfer Bank:</strong> Rekening akan
+                                        dikirimkan via WhatsApp setelah formulir terverifikasi. Tersedia BCA, Mandiri,
+                                        BNI, dan BSI.
+                                    </div>
+
+                                    <div class="form-group" style="margin-bottom:1.5rem;">
+                                        <label class="form-label" for="promoCode">Kode Promo (Opsional)</label>
+                                        <div style="display:flex;gap:0.75rem;">
+                                            <input type="text" id="promoCode" name="promo_code" class="form-input"
+                                                placeholder="Masukkan kode promo" style="flex:1;" />
+                                            <button type="button" class="btn btn-outline btn-sm" onclick="applyPromo()"
+                                                style="flex-shrink:0;white-space:nowrap;">Gunakan</button>
+                                        </div>
+                                        <div id="promoMsg" style="font-size:0.78rem;margin-top:0.4rem;display:none;">
+                                        </div>
+                                    </div>
+
+                                    <div class="step-nav">
+                                        <button type="button" class="btn-back" id="back3">
+                                            <i class="fa-solid fa-arrow-left"></i> Kembali
+                                        </button>
+                                        <button type="button" class="btn btn-primary" id="next3">
+                                            Lanjut: Konfirmasi <i class="fa-solid fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ════ STEP 4: Konfirmasi ════ -->
+                        <div class="form-step" id="step4">
+                            <div class="form-card">
+                                <div class="form-card-header"
+                                    style="background:linear-gradient(135deg,#1a6b4a,#0f3d2a);">
+                                    <div class="form-card-header-icon">✅</div>
+                                    <div>
+                                        <div style="font-family:var(--font-heading);font-size:1rem;font-weight:600;">
+                                            Konfirmasi & Kirim Pendaftaran</div>
+                                        <div style="font-size:0.76rem;opacity:0.75;margin-top:2px;">Periksa kembali data
+                                            Anda sebelum mengirim</div>
+                                    </div>
+                                </div>
+                                <div class="form-card-body">
+
+                                    <!-- Summary of entered data -->
+                                    <div style="margin-bottom:1.25rem;">
+                                        <div
+                                            style="font-family:var(--font-heading);font-size:0.95rem;font-weight:600;color:var(--clr-navy);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem;">
+                                            <i class="fa-solid fa-user-check" style="color:var(--clr-emerald);"></i>
+                                            Ringkasan Data
+                                        </div>
+                                        <div class="confirm-summary">
+                                            <div class="confirm-row"><span class="confirm-label">Nama</span><span
+                                                    class="confirm-value" id="confirmName">–</span></div>
+                                            <div class="confirm-row"><span class="confirm-label">WhatsApp</span><span
+                                                    class="confirm-value" id="confirmPhone">–</span></div>
+                                            <div class="confirm-row"><span class="confirm-label">Email</span><span
+                                                    class="confirm-value" id="confirmEmail">–</span></div>
+                                            <div class="confirm-row"><span class="confirm-label">Kota</span><span
+                                                    class="confirm-value" id="confirmCity">–</span></div>
+                                            <div class="confirm-row"><span class="confirm-label">Paket</span><span
+                                                    class="confirm-value" id="confirmPackage">–</span></div>
+                                            <div class="confirm-row"><span class="confirm-label">Jumlah
+                                                    Jamaah</span><span class="confirm-value"
+                                                    id="confirmPilgrims">–</span></div>
+                                            <div class="confirm-row"><span
+                                                    class="confirm-label">Keberangkatan</span><span
+                                                    class="confirm-value" id="confirmDeparture">–</span></div>
+                                            <div class="confirm-row"><span class="confirm-label">Tipe Kamar</span><span
+                                                    class="confirm-value" id="confirmRoom">–</span></div>
+                                            <div class="confirm-row"><span class="confirm-label">Pembayaran</span><span
+                                                    class="confirm-value" id="confirmPayment">–</span></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Checkboxes — wajib dicentang sebelum kirim -->
+                                    <div style="display:flex;flex-direction:column;gap:0.85rem;margin-bottom:1.5rem;">
+                                        <label class="form-checkbox-wrap">
+                                            <input type="checkbox" class="form-checkbox" name="agree_terms" required />
+                                            <span class="form-checkbox-label">
+                                                Saya menyetujui <a href="#">Syarat & Ketentuan</a> dan <a
+                                                    href="#">Kebijakan Privasi</a> Baitullah Travel.
+                                            </span>
+                                        </label>
+                                        <label class="form-checkbox-wrap">
+                                            <input type="checkbox" class="form-checkbox" name="agree_docs" required />
+                                            <span class="form-checkbox-label">
+                                                Saya memahami bahwa dokumen (paspor, KTP, KK, foto) wajib diserahkan
+                                                dalam 14 hari kerja setelah konfirmasi.
+                                            </span>
+                                        </label>
+                                        <label class="form-checkbox-wrap">
+                                            <input type="checkbox" class="form-checkbox" name="agree_whatsapp" />
+                                            <span class="form-checkbox-label">
+                                                Saya bersedia dihubungi via WhatsApp untuk informasi paket dan penawaran
+                                                spesial.
+                                            </span>
+                                        </label>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-lg"
+                                        style="width:100%;justify-content:center;font-size:1rem;">
+                                        <i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran
+                                    </button>
+                                    <p
+                                        style="text-align:center;font-size:0.78rem;color:var(--clr-text-muted);margin-top:0.75rem;">
+                                        🔒 Data Anda dilindungi enkripsi SSL.
+                                    </p>
+
+                                    <div class="step-nav" style="margin-top:var(--space-4);">
+                                        <button type="button" class="btn-back" id="back4">
+                                            <i class="fa-solid fa-arrow-left"></i> Kembali
+                                        </button>
+                                        <div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- ── RIGHT: Sticky Sidebar ── -->
+                <div class="booking-sidebar">
+
+                    <!-- Package Summary -->
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <div
+                                style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.35rem;">
+                                Ringkasan Paket</div>
+                            <div style="font-family:var(--font-heading);font-size:0.95rem;font-weight:600;"
+                                id="summaryTitle">Pilih paket untuk melihat detail</div>
+                        </div>
+                        <div class="summary-body">
+                            <div id="packageSummary">
+                                <div style="text-align:center;padding:1.5rem 0;color:var(--clr-text-muted);">
+                                    <div style="font-size:2rem;margin-bottom:0.5rem;">🕌</div>
+                                    <p style="font-size:0.82rem;line-height:1.6;">Pilih paket di Step 2 untuk melihat
+                                        ringkasan dan estimasi biaya.</p>
+                                </div>
+                            </div>
+                            <div class="summary-total" id="summaryTotal" style="display:none;">
+                                <div>
+                                    <div class="summary-total-label">Estimasi Total</div>
+                                    <div style="font-size:0.68rem;color:var(--clr-text-muted);margin-top:1px;">Belum
+                                        termasuk suplemen</div>
+                                </div>
+                                <div class="summary-total-price" id="summaryTotalPrice">–</div>
+                            </div>
+                            <a href="packages.html" class="btn btn-outline btn-sm"
+                                style="width:100%;justify-content:center;margin-top:1rem;">
+                                <i class="fa-solid fa-arrow-left"></i> Lihat Semua Paket
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Step guide -->
+                    <div class="steps-sidebar">
+                        <div
+                            style="font-family:var(--font-heading);font-size:0.9rem;font-weight:600;color:var(--clr-navy);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;">
+                            <i class="fa-solid fa-list-check" style="color:var(--clr-emerald);"></i> Panduan Langkah
+                        </div>
+                        <div class="steps-list" id="sidebarSteps">
+                            <div class="step-item-sidebar active" data-sidebar-step="1">
+                                <div class="step-num-circle">1</div>
+                                <div>
+                                    <div style="font-size:0.85rem;font-weight:600;color:var(--clr-navy);">Data Diri
+                                    </div>
+                                    <div style="font-size:0.75rem;color:var(--clr-text-muted);">Nama, kontak, kota asal
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-item-sidebar" data-sidebar-step="2">
+                                <div class="step-num-circle">2</div>
+                                <div>
+                                    <div style="font-size:0.85rem;font-weight:600;color:var(--clr-navy);">Detail Paket
+                                    </div>
+                                    <div style="font-size:0.75rem;color:var(--clr-text-muted);">Paket, jamaah, jadwal
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-item-sidebar" data-sidebar-step="3">
+                                <div class="step-num-circle">3</div>
+                                <div>
+                                    <div style="font-size:0.85rem;font-weight:600;color:var(--clr-navy);">Pembayaran
+                                    </div>
+                                    <div style="font-size:0.75rem;color:var(--clr-text-muted);">Metode & kode promo
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-item-sidebar" data-sidebar-step="4">
+                                <div class="step-num-circle">4</div>
+                                <div>
+                                    <div style="font-size:0.85rem;font-weight:600;color:var(--clr-navy);">Konfirmasi
+                                    </div>
+                                    <div style="font-size:0.75rem;color:var(--clr-text-muted);">Review & kirim</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Support -->
+                    <div class="support-box">
+                        <div
+                            style="font-family:var(--font-heading);font-size:0.95rem;font-weight:600;color:#fff;margin-bottom:0.4rem;">
+                            Butuh Bantuan?</div>
+                        <p style="font-size:0.81rem;color:rgba(255,255,255,0.65);line-height:1.65;margin-bottom:1rem;">
+                            Tim kami siap membantu memilih paket terbaik untuk Anda.</p>
+                        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+                            <a href="https://wa.me/6281234567890" class="btn btn-primary btn-sm"
+                                style="justify-content:center;" target="_blank" rel="noopener">
+                                <i class="fab fa-whatsapp"></i> Chat WhatsApp
+                            </a>
+                            <a href="tel:+6281234567890" class="btn btn-outline-white btn-sm"
+                                style="justify-content:center;">
+                                <i class="fa-solid fa-phone"></i> +62 812-3456-7890
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Trust badges -->
+                    <div class="trust-list">
+                        <div class="trust-list-item">
+                            <div class="trust-list-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            PPIU Kemenag RI — Berizin Resmi
+                        </div>
+                        <div class="trust-list-item">
+                            <div class="trust-list-icon"><i class="fa-solid fa-lock"></i></div>
+                            SSL Secured — Data Aman
+                        </div>
+                        <div class="trust-list-item">
+                            <div class="trust-list-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                            Kebijakan Refund Transparan
+                        </div>
+                    </div>
+
+                </div><!-- /sidebar -->
+            </div><!-- /booking-layout -->
+        </div>
+    </section>
+
+    <!-- ══ SUCCESS MODAL ══════════════════════════════════════ -->
+    <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true">
+        <div class="modal-box" style="max-width:480px;">
+            <div class="modal-icon"><span style="font-size:2.2rem;">🕌</span></div>
+            <h3 class="h3" style="margin-bottom:0.5rem;color:var(--clr-navy);">Alhamdulillah! Pendaftaran Diterima</h3>
+            <p style="font-size:0.9rem;color:var(--clr-text-secondary);line-height:1.7;margin-bottom:0.5rem;">
+                Formulir Anda berhasil diterima. Tim kami akan menghubungi Anda via WhatsApp dalam <strong>1×24
+                    jam</strong>.
+            </p>
+            <p style="font-size:0.85rem;color:var(--clr-text-muted);margin-bottom:1.75rem;">Semoga Allah memudahkan
+                perjalanan ibadah Anda. Barakallah! 🤲</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                <button class="btn btn-outline" id="modalClose" style="justify-content:center;">Tutup</button>
+                <button class="btn btn-primary" id="modalWhatsApp" style="justify-content:center;"><i
+                        class="fab fa-whatsapp"></i> Lanjut di WA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="navbar-logo" style="margin-bottom:1rem;">
+                            <div class="logo-icon">☪</div>
+                            <div>
+                                <div class="logo-text">Baitullah Travel</div>
+                                <div class="logo-tagline">Premium Umroh & Spiritual Journey</div>
+                            </div>
+                        </div>
+                        <p class="footer-brand-desc">Mitra terpercaya perjalanan ibadah umroh Anda. Berizin resmi,
+                            berpengalaman 12 tahun, melayani lebih dari 10.000 jamaah.</p>
+                        <div class="footer-socials">
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                            <a href="https://wa.me/6281234567890" class="social-link"><i
+                                    class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Paket Umroh</div>
+                        <ul class="footer-links">
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh Reguler</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh VIP</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh Ramadhan</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Paket Keluarga</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Perusahaan</div>
+                        <ul class="footer-links">
+                            <li><a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Tentang Kami</a></li>
+                            <li><a href="testimonials.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Testimoni</a></li>
+                            <li><a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Kontak</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Hubungi Kami</div>
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon"><i class="fab fa-whatsapp"></i></div>
+                            <div>
+                                <div class="footer-contact-text" style="color:rgba(255,255,255,.85);font-weight:500;">
+                                    +62 812-3456-7890</div>
+                                <div class="footer-contact-text">Senin – Sabtu, 08.00 – 20.00</div>
+                            </div>
+                        </div>
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="footer-contact-text">info@baitullahtravel.co.id</div>
+                        </div>
+                        <div style="margin-top:1.25rem;">
+                            <a href="https://wa.me/6281234567890" class="btn btn-primary btn-sm" target="_blank"
+                                rel="noopener" style="width:100%;justify-content:center;">
+                                <i class="fab fa-whatsapp"></i> Chat Sekarang
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2025 Baitullah Travel. Seluruh hak cipta dilindungi undang-undang.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Kebijakan Privasi</a>
+                    <a href="#">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="sticky-wa"><span class="sticky-wa-label">Butuh Bantuan?</span><button class="sticky-wa-btn"
+            data-phone="6281234567890" data-message="Assalamu'alaikum, saya ingin bertanya tentang proses pemesanan."
+            aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></button></div>
+    <div class="sticky-cta-bar"><a href="https://wa.me/6281234567890" class="btn btn-outline"
+            style="flex:1;justify-content:center;" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>
+            WhatsApp</a><button type="submit" form="bookingForm" class="btn btn-primary"
+            style="flex:1;justify-content:center;"><i class="fa-solid fa-paper-plane"></i> Kirim</button></div>
+
+    <script src="js/script.js"></script>
+    <script>
+        /* ══════════════════════════════════════════════════════════
+           MULTI-STEP FORM — BOOKING
+           ══════════════════════════════════════════════════════════ */
+
+        let currentStep = 1;
+        const totalSteps = 4;
+        let pilgrimCount = 1;
+
+        /* ── Error styling injected directly ── */
+        (function () {
+            const s = document.createElement('style');
+            s.textContent = `
+    .field-error {
+      border-color: #E53E3E !important;
+      box-shadow: 0 0 0 3px rgba(229,62,62,0.12) !important;
+    }
+    .error-msg {
+      font-size: 0.76rem;
+      color: #E53E3E;
+      margin-top: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    @keyframes shake {
+      0%,100%{transform:translateX(0)}
+      20%{transform:translateX(-8px)}
+      40%{transform:translateX(8px)}
+      60%{transform:translateX(-5px)}
+      80%{transform:translateX(5px)}
+    }
+    @keyframes stepFadeIn {
+      from{opacity:0;transform:translateY(10px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .form-step.active { animation: stepFadeIn 0.3s ease forwards; }
+    .spinner {
+      display: inline-block; width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff; border-radius: 50%;
+      animation: spin 0.7s linear infinite; vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  `;
+            document.head.appendChild(s);
+        })();
+
+        /* ── goToStep (global so onclick= still works as fallback) ── */
+        function goToStep(target) {
+            if (target > currentStep && !validateStep(currentStep)) return;
+
+            const from = document.getElementById('step' + currentStep);
+            if (from) from.classList.remove('active');
+
+            currentStep = target;
+
+            const to = document.getElementById('step' + currentStep);
+            if (to) {
+                to.classList.add('active');
+                // scroll step bar into view
+                const bar = document.getElementById('stepProgress');
+                if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            updateProgress();
+            if (currentStep === 4) populateConfirmation();
+        }
+
+        /* ── Validate a specific step ── */
+        function validateStep(step) {
+            const stepEl = document.getElementById('step' + step);
+            if (!stepEl) return true;
+
+            // Clear old errors
+            stepEl.querySelectorAll('.error-msg').forEach(e => e.remove());
+            stepEl.querySelectorAll('.field-error').forEach(f => f.classList.remove('field-error'));
+
+            const fields = stepEl.querySelectorAll('input[required], select[required], textarea[required]');
+            let valid = true;
+            let firstError = null;
+
+            fields.forEach(field => {
+                // Checkbox: check .checked, others: check .value
+                const isEmpty = field.type === 'checkbox' ? !field.checked : !field.value.trim();
+
+                if (isEmpty) {
+                    valid = false;
+                    field.classList.add('field-error');
+                    if (!firstError) firstError = field;
+
+                    const parent = field.closest('.form-group, .form-checkbox-wrap');
+                    const insertTarget = field.type === 'checkbox' ? parent?.parentElement : parent;
+
+                    if (insertTarget && !insertTarget.querySelector('.error-msg')) {
+                        const msg = document.createElement('div');
+                        msg.className = 'error-msg';
+                        msg.innerHTML = field.type === 'checkbox'
+                            ? '⚠ Mohon centang persetujuan ini'
+                            : '⚠ Kolom ini wajib diisi';
+                        insertTarget.appendChild(msg);
+                    }
+
+                    const clearError = () => {
+                        field.classList.remove('field-error');
+                        const container = field.type === 'checkbox' ? parent?.parentElement : parent;
+                        container?.querySelector('.error-msg')?.remove();
+                        field.removeEventListener('input', clearError);
+                        field.removeEventListener('change', clearError);
+                    };
+                    field.addEventListener('input', clearError);
+                    field.addEventListener('change', clearError);
+                }
+            });
+
+            if (!valid) {
+                firstError?.closest('label, .form-group')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const card = stepEl.querySelector('.form-card');
+                if (card) {
+                    card.style.animation = 'none';
+                    void card.offsetHeight;
+                    card.style.animation = 'shake 0.4s ease';
+                }
+            }
+
+            return valid;
+        }
+
+        /* ── Update step bar and sidebar ── */
+        function updateProgress() {
+            document.querySelectorAll('.bstep').forEach((item, idx) => {
+                const n = idx + 1;
+                const dot = item.querySelector('.bstep-dot');
+                item.classList.remove('active', 'done');
+                dot.classList.remove('active', 'done');
+
+                if (n < currentStep) {
+                    item.classList.add('done');
+                    dot.classList.add('done');
+                    dot.innerHTML = '✓';
+                } else if (n === currentStep) {
+                    item.classList.add('active');
+                    dot.classList.add('active');
+                    dot.innerHTML = `<span class="bstep-num">${n}</span>`;
+                } else {
+                    dot.innerHTML = `<span class="bstep-num">${n}</span>`;
+                }
+            });
+
+            const fill = document.getElementById('stepFill');
+            if (fill) fill.style.width = (((currentStep - 1) / (totalSteps - 1)) * 100) + '%';
+
+            document.querySelectorAll('.step-item-sidebar').forEach((item, idx) => {
+                const n = idx + 1;
+                item.classList.remove('active', 'done');
+                if (n < currentStep) item.classList.add('done');
+                else if (n === currentStep) item.classList.add('active');
+            });
+        }
+
+        /* ── Wire all nav buttons inside DOMContentLoaded ── */
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* Next / Back buttons */
+            const nav = [
+                { next: 'next1', back: null, nextStep: 2, backStep: null },
+                { next: 'next2', back: 'back2', nextStep: 3, backStep: 1 },
+                { next: 'next3', back: 'back3', nextStep: 4, backStep: 2 },
+                { next: null, back: 'back4', nextStep: null, backStep: 3 },
+            ];
+
+            nav.forEach(({ next, back, nextStep, backStep }) => {
+                if (next && nextStep) {
+                    const btn = document.getElementById(next);
+                    if (btn) btn.addEventListener('click', () => goToStep(nextStep));
+                }
+                if (back && backStep) {
+                    const btn = document.getElementById(back);
+                    if (btn) btn.addEventListener('click', () => goToStep(backStep));
+                }
+            });
+
+            /* ── Pilgrim counter ── */
+            const btnMinus = document.getElementById('btnMinus');
+            const btnPlus = document.getElementById('btnPlus');
+
+            function updateCounter() {
+                const el = document.getElementById('pilgrimCount');
+                const hidden = document.getElementById('pilgrimsHidden');
+                if (el) el.textContent = pilgrimCount;
+                if (hidden) hidden.value = pilgrimCount;
+                if (btnMinus) btnMinus.disabled = pilgrimCount <= 1;
+                if (btnPlus) btnPlus.disabled = pilgrimCount >= 20;
+                updateTotal();
+            }
+
+            if (btnMinus) btnMinus.addEventListener('click', () => { if (pilgrimCount > 1) { pilgrimCount--; updateCounter(); } });
+            if (btnPlus) btnPlus.addEventListener('click', () => { if (pilgrimCount < 20) { pilgrimCount++; updateCounter(); } });
+
+            /* ── Package select → sidebar ── */
+            const packageData = {
+                'umroh-reguler': { name: 'Umroh Reguler', duration: '9 Hari', hotel: 'Hotel Bintang 4', airline: 'Garuda Indonesia', price: 'IDR 28 Jt', cost: 28000000 },
+                'umroh-vip': { name: 'Umroh VIP', duration: '12 Hari', hotel: 'Hotel Bintang 5', airline: 'Saudi Airlines', price: 'IDR 45 Jt', cost: 45000000 },
+                'umroh-ramadhan': { name: 'Umroh Ramadhan', duration: '14 Hari', hotel: 'Hotel Bintang 4', airline: 'Garuda Indonesia', price: 'IDR 52 Jt', cost: 52000000 },
+                'umroh-plus-turki': { name: 'Umroh Plus Turki', duration: '15 Hari', hotel: 'Hotel Bintang 4+', airline: 'Turkish Airlines', price: 'IDR 58 Jt', cost: 58000000 },
+                'paket-keluarga': { name: 'Paket Keluarga', duration: '10 Hari', hotel: 'Hotel Bintang 4', airline: 'Garuda Indonesia', price: 'IDR 26 Jt/org', cost: 26000000 },
+            };
+
+            const pkgSel = document.getElementById('packageSelect');
+            if (pkgSel) {
+                pkgSel.addEventListener('change', function () {
+                    const pkg = packageData[this.value];
+                    const titleEl = document.getElementById('summaryTitle');
+                    const summaryEl = document.getElementById('packageSummary');
+                    const totalEl = document.getElementById('summaryTotal');
+                    const totalPEl = document.getElementById('summaryTotalPrice');
+
+                    if (!pkg) {
+                        if (titleEl) titleEl.textContent = 'Pilih paket untuk melihat detail';
+                        if (summaryEl) summaryEl.innerHTML = `<div style="text-align:center;padding:1.5rem 0;color:var(--clr-text-muted);"><div style="font-size:2rem;margin-bottom:.5rem;">🕌</div><p style="font-size:.82rem;line-height:1.6;">Pilih paket di Step 2.</p></div>`;
+                        if (totalEl) totalEl.style.display = 'none';
+                        return;
+                    }
+
+                    if (titleEl) titleEl.textContent = pkg.name;
+                    if (summaryEl) summaryEl.innerHTML = [
+                        ['⏱', 'Durasi', pkg.duration],
+                        ['🏨', 'Hotel', pkg.hotel],
+                        ['✈️', 'Maskapai', pkg.airline]
+                    ].map(([ic, lb, vl]) => `
+        <div style="display:flex;justify-content:space-between;font-size:.83rem;padding:.4rem 0;border-bottom:1px solid var(--clr-gray-100);">
+          <span style="color:var(--clr-text-muted);">${ic} ${lb}</span>
+          <span style="font-weight:600;color:var(--clr-navy);">${vl}</span>
+        </div>`).join('') + `
+        <div style="display:flex;justify-content:space-between;font-size:.83rem;padding:.4rem 0;">
+          <span style="color:var(--clr-text-muted);">💰 Mulai dari</span>
+          <span style="font-family:var(--font-numeric);font-size:1.1rem;font-weight:700;color:var(--clr-emerald);">${pkg.price}</span>
+        </div>`;
+
+                    updateTotal();
+                });
+
+                /* URL param auto-select */
+                const urlPkg = new URLSearchParams(window.location.search).get('pkg');
+                if (urlPkg) {
+                    pkgSel.value = urlPkg;
+                    pkgSel.dispatchEvent(new Event('change'));
+                }
+            }
+
+            function updateTotal() {
+                const pkg = packageData[pkgSel?.value];
+                const totalEl = document.getElementById('summaryTotal');
+                const totalPEl = document.getElementById('summaryTotalPrice');
+                if (pkg && totalEl && totalPEl) {
+                    totalEl.style.display = 'flex';
+                    totalPEl.textContent = 'IDR ' + ((pkg.cost * pilgrimCount) / 1000000).toFixed(0) + ' Jt';
+                } else if (totalEl) {
+                    totalEl.style.display = 'none';
+                }
+            }
+
+            /* ── Payment method ── */
+            const payInfoMap = {
+                transfer: '<strong style="color:var(--clr-navy);">Transfer Bank:</strong> BCA, Mandiri, BNI, BSI — rekening dikirim via WhatsApp.',
+                syariah: '<strong style="color:var(--clr-navy);">Bank Syariah Indonesia (BSI):</strong> Sesuai prinsip syariah, bebas riba.',
+                cicilan: '<strong style="color:var(--clr-navy);">Cicilan 0% hingga 24 bulan:</strong> Tersedia via Kartu Kredit BCA, Mandiri, BNI.',
+            };
+
+            document.querySelectorAll('.pay-method').forEach(el => {
+                el.addEventListener('click', () => {
+                    document.querySelectorAll('.pay-method').forEach(m => m.classList.remove('selected'));
+                    el.classList.add('selected');
+                    const methodInput = document.getElementById('paymentMethod');
+                    if (methodInput) methodInput.value = el.dataset.method;
+                    const infoEl = document.getElementById('paymentInfo');
+                    if (infoEl) infoEl.innerHTML = payInfoMap[el.dataset.method] || '';
+                });
+            });
+
+            /* ── Promo code ── */
+            const promoCodes = { 'RAMADHAN15': 15, 'BAITULLAH10': 10, 'UMROH2025': 5 };
+            const promoBtn = document.querySelector('button[onclick="applyPromo()"]');
+            if (promoBtn) {
+                promoBtn.removeAttribute('onclick');
+                promoBtn.addEventListener('click', applyPromo);
+            }
+
+            /* ── Populate step 4 confirmation ── */
+            populateConfirmation = function () {
+                const payMethodLabel = { transfer: 'Transfer Bank', syariah: 'Bank Syariah', cicilan: 'Cicilan 0%' };
+                const pkg = packageData[pkgSel?.value];
+                const payMethod = document.getElementById('paymentMethod');
+
+                const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '–'; };
+                set('confirmName', document.getElementById('fullName')?.value);
+                set('confirmPhone', document.getElementById('phone')?.value);
+                set('confirmEmail', document.getElementById('email')?.value);
+                set('confirmCity', document.getElementById('city')?.value);
+                set('confirmPackage', pkg?.name);
+                set('confirmPilgrims', pilgrimCount + ' orang');
+                set('confirmDeparture', document.getElementById('departure')?.value);
+                set('confirmRoom', document.getElementById('roomType')?.value || 'Belum dipilih');
+                set('confirmPayment', payMethodLabel[payMethod?.value] || '–');
+            };
+
+            /* ── Form submit ── */
+            const form = document.getElementById('bookingForm');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    // Validate step 4 (checkboxes) before submitting
+                    if (!validateStep(4)) return;
+
+                    const btn = form.querySelector('[type="submit"]');
+                    const orig = btn?.innerHTML;
+                    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Mengirim...'; }
+
+                    setTimeout(() => {
+                        // Re-enable button
+                        if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+
+                        // Show modal
+                        const modal = document.getElementById('successModal');
+                        if (modal) { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+
+                        // Reset form data
+                        form.reset();
+
+                        // Reset pilgrim count
+                        pilgrimCount = 1;
+                        const countEl = document.getElementById('pilgrimCount');
+                        const hiddenEl = document.getElementById('pilgrimsHidden');
+                        if (countEl) countEl.textContent = '1';
+                        if (hiddenEl) hiddenEl.value = '1';
+                        if (btnMinus) btnMinus.disabled = true;
+                        if (btnPlus) btnPlus.disabled = false;
+
+                        // Reset sidebar summary
+                        const titleEl = document.getElementById('summaryTitle');
+                        const summaryEl = document.getElementById('packageSummary');
+                        const totalEl = document.getElementById('summaryTotal');
+                        if (titleEl) titleEl.textContent = 'Pilih paket untuk melihat detail';
+                        if (summaryEl) summaryEl.innerHTML = `<div style="text-align:center;padding:1.5rem 0;color:var(--clr-text-muted);"><div style="font-size:2rem;margin-bottom:.5rem;">🕌</div><p style="font-size:.82rem;line-height:1.6;">Pilih paket di Step 2.</p></div>`;
+                        if (totalEl) totalEl.style.display = 'none';
+
+                        // Reset payment method UI
+                        document.querySelectorAll('.pay-method').forEach((m, i) => m.classList.toggle('selected', i === 0));
+                        const payMethodInput = document.getElementById('paymentMethod');
+                        if (payMethodInput) payMethodInput.value = 'transfer';
+                        const payInfoEl = document.getElementById('paymentInfo');
+                        if (payInfoEl) payInfoEl.innerHTML = '<strong style="color:var(--clr-navy);">Transfer Bank:</strong> BCA, Mandiri, BNI, BSI — rekening dikirim via WhatsApp.';
+
+                        // Go back to step 1
+                        goToStep(1);
+
+                    }, 1500);
+                });
+            }
+
+            /* ── Modal buttons ── */
+            document.getElementById('modalClose')?.addEventListener('click', () => {
+                document.getElementById('successModal')?.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+
+            document.getElementById('modalWhatsApp')?.addEventListener('click', () => {
+                const pkg = packageData[pkgSel?.value];
+                const msg = encodeURIComponent(
+                    `Assalamu'alaikum, saya telah mengisi formulir pendaftaran umroh:\n\n` +
+                    `👤 Nama: ${document.getElementById('fullName')?.value || '–'}\n` +
+                    `📱 WA: ${document.getElementById('phone')?.value || '–'}\n` +
+                    `📦 Paket: ${pkg?.name || '–'}\n` +
+                    `👥 Jamaah: ${pilgrimCount} orang\n` +
+                    `📅 Keberangkatan: ${document.getElementById('departure')?.value || '–'}\n\n` +
+                    `Mohon konfirmasi. Terima kasih.`
+                );
+                window.open(`https://wa.me/6281234567890?text=${msg}`, '_blank', 'noopener,noreferrer');
+                // Close modal too
+                document.getElementById('successModal')?.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        /* ── applyPromo (referenced by old button, keep global) ── */
+        function applyPromo() {
+            const promoCodes = { 'RAMADHAN15': 15, 'BAITULLAH10': 10, 'UMROH2025': 5 };
+            const code = document.getElementById('promoCode')?.value.trim().toUpperCase();
+            const msgEl = document.getElementById('promoMsg');
+            if (!msgEl) return;
+            msgEl.style.display = 'block';
+            if (promoCodes[code]) {
+                msgEl.style.color = 'var(--clr-emerald)';
+                msgEl.textContent = `✓ Kode "${code}" berhasil! Diskon ${promoCodes[code]}% diterapkan.`;
+            } else {
+                msgEl.style.color = '#E53E3E';
+                msgEl.textContent = '✗ Kode promo tidak valid atau sudah kadaluarsa.';
+            }
+        }
+
+        /* ── populateConfirmation placeholder (overwritten in DOMContentLoaded) ── */
+        let populateConfirmation = function () { };
+    </script>
+</body>
+
+</html>

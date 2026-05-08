@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Ribuan jamaah telah mempercayakan perjalanan umroh mereka kepada Baitullah Travel. Baca dan dengar kisah nyata mereka." />
+    <title>Testimoni Jamaah – Baitullah Travel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ── Rating overview ── */
+        .rating-overview {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: var(--space-10);
+            align-items: center;
+            background: var(--clr-white);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--clr-gray-100);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-8) var(--space-10);
+        }
+
+        .rating-big-score {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 600;
+            color: var(--clr-navy);
+            line-height: 1;
+        }
+
+        .rating-bar-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            font-size: 0.82rem;
+        }
+
+        .rating-bar-label {
+            width: 32px;
+            color: var(--clr-text-muted);
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .rating-bar-track {
+            flex: 1;
+            height: 8px;
+            background: var(--clr-gray-100);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .rating-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--clr-emerald), var(--clr-gold));
+            border-radius: 99px;
+            transition: width 1.2s var(--ease-out);
+        }
+
+        .rating-bar-count {
+            width: 28px;
+            color: var(--clr-text-muted);
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+
+        /* ── Slider wrapper ── */
+        .slider-outer {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-xl);
+        }
+
+        .slider-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-4);
+            margin-top: var(--space-6);
+        }
+
+        /* ── Video grid ── */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-5);
+        }
+
+        .video-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(15, 30, 58, 0.85), transparent);
+            padding: 1.25rem 1rem 0.85rem;
+            color: #fff;
+        }
+
+        .video-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .video-origin {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ── Review cards masonry-style ── */
+        .reviews-grid {
+            columns: 3;
+            column-gap: var(--space-6);
+        }
+
+        .review-item {
+            break-inside: avoid;
+            margin-bottom: var(--space-6);
+        }
+
+        /* ── Gallery ── */
+        .departure-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto auto;
+            gap: var(--space-3);
+        }
+
+        .dg-item {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .dg-item.tall {
+            grid-row: span 2;
+        }
+
+        .dg-item.wide {
+            grid-column: span 2;
+        }
+
+        .dg-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--dur-slow) var(--ease-smooth);
+            display: block;
+        }
+
+        .dg-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .dg-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 30, 58, 0.6) 0%, transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: var(--space-3);
+            opacity: 0;
+            transition: opacity var(--dur-base);
+        }
+
+        .dg-item:hover .dg-overlay {
+            opacity: 1;
+        }
+
+        .dg-caption {
+            font-size: 0.78rem;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* ── Featured testimonial (large) ── */
+        .featured-testimonial {
+            background: linear-gradient(135deg, var(--clr-navy) 0%, var(--clr-navy-md) 60%, var(--clr-emerald-dk) 100%);
+            border-radius: var(--radius-xl);
+            padding: clamp(2.5rem, 5vw, 4.5rem);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -1rem;
+            left: 1.5rem;
+            font-family: var(--font-display);
+            font-size: 14rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.04);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        /* ── Verified badge ── */
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--clr-emerald-pale);
+            color: var(--clr-emerald);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 0.2rem 0.55rem;
+            border-radius: 99px;
+        }
+
+        /* ── Platform badges ── */
+        .platform-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            justify-content: center;
+        }
+
+        .platform-badge {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            background: var(--clr-white);
+            border: 1px solid var(--clr-gray-100);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4) var(--space-5);
+            box-shadow: var(--shadow-xs);
+            min-width: 180px;
+        }
+
+        .platform-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .platform-score {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--clr-navy);
+            line-height: 1;
+        }
+
+        .platform-name {
+            font-size: 0.75rem;
+            color: var(--clr-text-muted);
+            margin-top: 2px;
+        }
+
+        @media (max-width: 1024px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reviews-grid {
+                columns: 2;
+            }
+
+            .departure-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dg-item.tall,
+            .dg-item.wide {
+                grid-row: span 1;
+                grid-column: span 1;
+            }
+
+            .rating-overview {
+                grid-template-columns: 1fr;
+                gap: var(--space-6);
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                columns: 1;
+            }
+
+            .departure-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .platform-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── Navbar ──────────────────────────────────────────── -->
+    <nav class="navbar scrolled">
+        <div class="container navbar-inner">
+            <a href="index.html" class="navbar-logo">
+                <div class="logo-icon">☪</div>
+                <div>
+                    <div class="logo-text">Baitullah Travel</div>
+                    <div class="logo-tagline">Premium Umroh & Spiritual Journey</div>
+                </div>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="index.html" class="nav-link">Beranda</a></li>
+                <li><a href="packages.html" class="nav-link">Paket</a></li>
+                <li><a href="testimonials.html" class="nav-link active">Testimoni</a></li>
+                <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+                <li><a href="contact.html" class="nav-link">Kontak</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <a href="contact.html" class="btn btn-ghost btn-sm"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="booking.html" class="btn btn-primary btn-sm">Pesan Sekarang</a>
+                <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="index.html" class="mobile-nav-link">Beranda</a>
+        <a href="packages.html" class="mobile-nav-link">Paket Umroh</a>
+        <a href="testimonials.html" class="mobile-nav-link">Testimoni</a>
+        <a href="about.html" class="mobile-nav-link">Tentang Kami</a>
+        <a href="contact.html" class="mobile-nav-link">Kontak</a>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:1rem;">
+            <a href="booking.html" class="btn btn-primary">Pesan Sekarang</a>
+            <a href="https://wa.me/6281234567890" class="btn btn-outline" target="_blank" rel="noopener"><i
+                    class="fab fa-whatsapp"></i> Chat WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+     PAGE HERO
+     ══════════════════════════════════════════════════════ -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb" style="margin-bottom:1.5rem;" data-reveal="fade-up">
+                <a href="index.html">Beranda</a>
+                <span class="breadcrumb-sep">›</span>
+                <span>Testimoni</span>
+            </div>
+            <div style="max-width:680px;">
+                <div class="section-label" style="color:var(--clr-gold-lt);" data-reveal="fade-up">
+                    Suara Jamaah Kami
+                </div>
+                <h1 style="font-family:var(--font-display);font-size:clamp(2.2rem,5vw,4rem);color:#fff;font-weight:300;line-height:1.1;margin-bottom:1rem;"
+                    data-reveal="fade-up" data-delay="1">
+                    Kisah Nyata dari<br><em>10.000+ Jamaah</em><br>yang Telah Kami Layani
+                </h1>
+                <p style="color:rgba(255,255,255,0.75);font-size:1rem;line-height:1.75;max-width:52ch;"
+                    data-reveal="fade-up" data-delay="2">
+                    Kepercayaan jamaah adalah amanah terbesar kami. Setiap cerita di sini
+                    adalah bukti nyata komitmen kami dalam memberikan pelayanan terbaik.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     RATINGS OVERVIEW
+     ══════════════════════════════════════════════════════ -->
+    <section style="padding-block:var(--space-12);">
+        <div class="container">
+            <div class="rating-overview" data-reveal="scale">
+                <!-- Big score -->
+                <div
+                    style="text-align:center;padding-right:var(--space-10);border-right:1px solid var(--clr-gray-100);">
+                    <div class="rating-big-score">4.9</div>
+                    <div style="display:flex;gap:3px;justify-content:center;color:var(--clr-gold);margin:0.5rem 0;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <div style="font-size:0.82rem;color:var(--clr-text-muted);">dari 2.847 ulasan</div>
+                    <div
+                        style="margin-top:1.25rem;display:flex;flex-direction:column;gap:0.4rem;font-size:0.8rem;color:var(--clr-text-muted);">
+                        <div>⭐ Pelayanan: <strong style="color:var(--clr-emerald);">4.9</strong></div>
+                        <div>⭐ Akomodasi: <strong style="color:var(--clr-emerald);">4.8</strong></div>
+                        <div>⭐ Pembimbing: <strong style="color:var(--clr-emerald);">5.0</strong></div>
+                        <div>⭐ Value: <strong style="color:var(--clr-emerald);">4.9</strong></div>
+                    </div>
+                </div>
+
+                <!-- Bars -->
+                <div>
+                    <div style="margin-bottom:1rem;">
+                        <div
+                            style="font-family:var(--font-heading);font-size:1.1rem;font-weight:600;color:var(--clr-navy);margin-bottom:0.25rem;">
+                            Distribusi Rating</div>
+                        <div style="font-size:0.82rem;color:var(--clr-text-muted);">Berdasarkan 2.847 ulasan
+                            terverifikasi</div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:0.6rem;">
+                        <div class="rating-bar-row">
+                            <div class="rating-bar-label">5 ★</div>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" style="width:88%;"></div>
+                            </div>
+                            <div class="rating-bar-count">88%</div>
+                        </div>
+                        <div class="rating-bar-row">
+                            <div class="rating-bar-label">4 ★</div>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" style="width:9%;"></div>
+                            </div>
+                            <div class="rating-bar-count">9%</div>
+                        </div>
+                        <div class="rating-bar-row">
+                            <div class="rating-bar-label">3 ★</div>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" style="width:2%;background:var(--clr-gold);"></div>
+                            </div>
+                            <div class="rating-bar-count">2%</div>
+                        </div>
+                        <div class="rating-bar-row">
+                            <div class="rating-bar-label">2 ★</div>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" style="width:1%;background:var(--clr-gold-dk);"></div>
+                            </div>
+                            <div class="rating-bar-count">1%</div>
+                        </div>
+                        <div class="rating-bar-row">
+                            <div class="rating-bar-label">1 ★</div>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" style="width:0.5%;background:#C53030;"></div>
+                            </div>
+                            <div class="rating-bar-count">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Platform badges -->
+                    <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem;">
+                        <div
+                            style="display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;color:var(--clr-text-secondary);">
+                            <span
+                                style="background:#4267B2;color:#fff;padding:0.2rem 0.5rem;border-radius:4px;font-size:0.7rem;font-weight:700;">f</span>
+                            Facebook: <strong style="color:var(--clr-navy);">4.9/5</strong> (1.200+ ulasan)
+                        </div>
+                        <div
+                            style="display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;color:var(--clr-text-secondary);">
+                            <span
+                                style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;padding:0.2rem 0.5rem;border-radius:4px;font-size:0.7rem;font-weight:700;">ig</span>
+                            Instagram: <strong style="color:var(--clr-navy);">4.8/5</strong> (900+ ulasan)
+                        </div>
+                        <div
+                            style="display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;color:var(--clr-text-secondary);">
+                            <span
+                                style="background:#EA4335;color:#fff;padding:0.2rem 0.5rem;border-radius:4px;font-size:0.7rem;font-weight:700;">G</span>
+                            Google: <strong style="color:var(--clr-navy);">4.9/5</strong> (700+ ulasan)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     FEATURED TESTIMONIAL
+     ══════════════════════════════════════════════════════ -->
+    <section style="padding-bottom:var(--space-12);">
+        <div class="container">
+            <div class="featured-testimonial" data-reveal="scale">
+                <div
+                    style="display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;flex-wrap:wrap;position:relative;z-index:1;">
+                    <div>
+                        <div style="display:flex;gap:3px;color:var(--clr-gold);margin-bottom:1.25rem;">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p
+                            style="font-family:var(--font-display);font-size:clamp(1.2rem,2.5vw,1.75rem);color:#fff;line-height:1.55;font-style:italic;font-weight:300;margin-bottom:1.5rem;max-width:70ch;">
+                            "Alhamdulillah, ini adalah perjalanan umroh terbaik yang pernah saya lakukan bersama
+                            keluarga.
+                            Baitullah Travel benar-benar profesional dari awal hingga akhir. Hotel sangat dekat Masjidil
+                            Haram,
+                            pembimbing sabar dan ilmunya dalam, semua terasa sempurna. Tidak ragu untuk kembali lagi."
+                        </p>
+                        <div style="display:flex;align-items:center;gap:var(--space-4);">
+                            <img src="https://i.pravatar.cc/60?img=68" alt="Bpk. Ridwan"
+                                style="width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,0.2);object-fit:cover;" />
+                            <div>
+                                <div style="font-weight:700;font-size:1rem;color:#fff;">Bpk. Ridwan Kamil</div>
+                                <div style="font-size:0.82rem;color:rgba(255,255,255,0.6);">Bandung · Umroh VIP 2024 ·
+                                    Keluarga 5 orang</div>
+                                <div style="margin-top:0.4rem;"><span class="verified-badge"><i
+                                            class="fa-solid fa-circle-check" style="font-size:0.65rem;"></i> Jamaah
+                                        Terverifikasi</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        style="text-align:center;padding:1.5rem 2rem;background:rgba(255,255,255,0.06);border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(8px);">
+                        <div
+                            style="font-family:var(--font-numeric);font-size:3rem;color:var(--clr-gold-lt);line-height:1;font-weight:600;">
+                            5.0</div>
+                        <div style="color:var(--clr-gold);font-size:1rem;margin:0.4rem 0;">★★★★★</div>
+                        <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);">Penilaian Keseluruhan</div>
+                        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1);">
+                            <div
+                                style="font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;">
+                                Paket</div>
+                            <div style="font-size:0.88rem;color:#fff;font-weight:600;margin-top:0.2rem;">Umroh VIP</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     VIDEO TESTIMONIALS
+     ══════════════════════════════════════════════════════ -->
+    <section class="section-py bg-off-white">
+        <div class="container">
+            <div class="section-header center" data-reveal="fade-up">
+                <div class="section-label">Video Testimoni</div>
+                <h2 class="section-title">Dengar Langsung<br>dari Jamaah Kami</h2>
+                <p class="section-subtitle">
+                    Rekaman langsung dari jamaah yang telah menunaikan umroh bersama Baitullah Travel —
+                    tanpa skrip, murni dari hati.
+                </p>
+            </div>
+
+            <div class="video-grid">
+                <!-- Video 1 -->
+                <div class="video-card" data-reveal="fade-up" data-delay="1">
+                    <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=600&q=80"
+                        alt="Video Testimoni 1" loading="lazy" />
+                    <div class="video-play">
+                        <div class="video-play-btn"><i class="fa-solid fa-play" style="margin-left:3px;"></i></div>
+                    </div>
+                    <div class="video-label">
+                        <div class="video-name">Ibu Fatimah Az-Zahra</div>
+                        <div class="video-origin">Jakarta · Umroh Reguler · Feb 2024</div>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="video-card" data-reveal="fade-up" data-delay="2">
+                    <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80"
+                        alt="Video Testimoni 2" loading="lazy" />
+                    <div class="video-play">
+                        <div class="video-play-btn"><i class="fa-solid fa-play" style="margin-left:3px;"></i></div>
+                    </div>
+                    <div class="video-label">
+                        <div class="video-name">Keluarga Bpk. Suharso</div>
+                        <div class="video-origin">Surabaya · Paket Keluarga · Apr 2024</div>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="video-card" data-reveal="fade-up" data-delay="3">
+                    <img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=600&q=80"
+                        alt="Video Testimoni 3" loading="lazy" />
+                    <div class="video-play">
+                        <div class="video-play-btn"><i class="fa-solid fa-play" style="margin-left:3px;"></i></div>
+                    </div>
+                    <div class="video-label">
+                        <div class="video-name">Bpk. Ahmad Fauzan</div>
+                        <div class="video-origin">Medan · Umroh VIP · Jun 2024</div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align:center;margin-top:1.5rem;font-size:0.82rem;color:var(--clr-text-muted);"
+                data-reveal="fade-up">
+                Tonton lebih banyak video testimoni di <a href="#"
+                    style="color:var(--clr-emerald);font-weight:600;">YouTube Baitullah Travel →</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     REVIEW CARDS (Masonry)
+     ══════════════════════════════════════════════════════ -->
+    <section class="section-py">
+        <div class="container">
+            <div class="section-header center" data-reveal="fade-up">
+                <div class="section-label">Ulasan Terverifikasi</div>
+                <h2 class="section-title">Apa Kata Mereka<br>tentang Kami?</h2>
+            </div>
+
+            <div class="reviews-grid">
+
+                <!-- Review 1 -->
+                <div class="review-item" data-reveal="fade-up" data-delay="1">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Pelayanan dari awal pendaftaran hingga kepulangan sangat memuaskan.
+                            Tim selalu responsif menjawab pertanyaan via WhatsApp, tidak pernah lama. Pasti daftar lagi
+                            tahun depan!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/46?img=47" alt="Ibu Siti" class="testimonial-avatar" />
+                            <div>
+                                <div class="testimonial-name">Ibu Siti Rahayu</div>
+                                <div class="testimonial-origin">Jakarta · Umroh VIP 2024</div>
+                            </div>
+                        </div>
+                        <div
+                            style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--clr-gray-100);display:flex;justify-content:space-between;align-items:center;">
+                            <span class="verified-badge"><i class="fa-solid fa-circle-check"
+                                    style="font-size:0.65rem;"></i> Terverifikasi</span>
+                            <span style="font-size:0.72rem;color:var(--clr-text-muted);">Maret 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-item" data-reveal="fade-up" data-delay="2">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Sudah 3 kali umroh bersama Baitullah Travel dan selalu puas.
+                            Konsisten dalam kualitas, hotel selalu strategis, pembimbing selalu berpengetahuan luas.
+                            Tidak akan pindah ke travel lain!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/46?img=12" alt="Bpk Hasan" class="testimonial-avatar" />
+                            <div>
+                                <div class="testimonial-name">Bpk. Hasan Basri</div>
+                                <div class="testimonial-origin">Surabaya · 3× Jamaah Setia</div>
+                            </div>
+                        </div>
+                        <div
+                            style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--clr-gray-100);display:flex;justify-content:space-between;align-items:center;">
+                            <span class="verified-badge"><i class="fa-solid fa-circle-check"
+                                    style="font-size:0.65rem;"></i> Terverifikasi</span>
+                            <span style="font-size:0.72rem;color:var(--clr-text-muted);">Januari 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-item" data-reveal="fade-up" data-delay="3">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Umroh Ramadhan bersama Baitullah Travel sungguh tak terlupakan.
+                            Shalat tarawih di Masjidil Haram, sahur bersama, buka bersama — semua terasa begitu khusyuk.
+                            Jazakallah khair tim Baitullah!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/46?img=32" alt="Ibu Nurul" class="testimonial-avatar" />
+                            <div>
+                                <div class="testimonial-name">Ibu Nurul Hidayah</div>
+                                <div class="testimonial-origin">Bandung · Umroh Ramadhan 2024</div>
+                            </div>
+                        </div>
+                        <div
+                            style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--clr-gray-100);display:flex;justify-content:space-between;align-items:center;">
+                            <span class="verified-badge"><i class="fa-solid fa-circle-check"
+                                    style="font-size:0.65rem;"></i> Terverifikasi</span>
+                            <span style="font-size:0.72rem;color:var(--clr-text-muted);">April 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="review-item" data-reveal="fade-up" data-delay="1">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Paket Plus Turki sangat worth it! Istanbul dan Cappadocia indah
+                            luar biasa, dilanjutkan ibadah umroh yang khusyuk. Guide-nya ramah dan informatif. Terima
+                            kasih Baitullah Travel!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/46?img=55" alt="Ibu Dewi" class="testimonial-avatar" />
+                            <div>
+                                <div class="testimonial-name">Ibu Dewi Kurniasari</div>
+                                <div class="testimonial-origin">Yogyakarta · Plus Turki 2024</div>
+                            </div>
+                        </div>
+                        <div
+                            style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--clr-gray-100);display:flex;justify-content:space-between;align-items:center;">
+                            <span class="verified-badge"><i class="fa-solid fa-circle-check"
+                                    style="font-size:0.65rem;"></i> Terverifikasi</span>
+                            <span style="font-size:0.72rem;color:var(--clr-text-muted);">Mei 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="review-item" data-reveal="fade-up" data-delay="2">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Pertama kali umroh di usia 68 tahun dan Alhamdulillah semuanya
+                            berjalan lancar. Kursi roda difasilitasi, kamar di lantai bawah sesuai request, dan
+                            pembimbing sangat perhatian kepada jamaah lansia."</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/46?img=70" alt="Ibu Mariam" class="testimonial-avatar" />
+                            <div>
+                                <div class="testimonial-name">Ibu Mariam Ningsih</div>
+                                <div class="testimonial-origin">Semarang · Umroh Reguler 2024</div>
+                            </div>
+                        </div>
+                        <div
+                            style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--clr-gray-100);display:flex;justify-content:space-between;align-items:center;">
+                            <span class="verified-badge"><i class="fa-solid fa-circle-check"
+                                    style="font-size:0.65rem;"></i> Terverifikasi</span>
+                            <span style="font-size:0.72rem;color:var(--clr-text-muted);">Juli 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="review-item" data-reveal="fade-up" data-delay="3">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="testimonial-text">"Paket keluarga kami sangat worth it. 6 orang berangkat, semua
+                            merasa nyaman. Anak-anak pun senang karena ada aktivitas edukatif di sana. Harga sesuai
+                            dengan kualitas yang kami dapat."</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/46?img=15" alt="Bpk Ahmad" class="testimonial-avatar" />
+                            <div>
+                                <div class="testimonial-name">Keluarga Ahmad Fauzi</div>
+                                <div class="testimonial-origin">Makassar · Paket Keluarga 2024</div>
+                            </div>
+                        </div>
+                        <div
+                            style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--clr-gray-100);display:flex;justify-content:space-between;align-items:center;">
+                            <span class="verified-badge"><i class="fa-solid fa-circle-check"
+                                    style="font-size:0.65rem;"></i> Terverifikasi</span>
+                            <span style="font-size:0.72rem;color:var(--clr-text-muted);">September 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 7 -->
+                <div class="review-item" data-reveal="fade-up" data-delay="1">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Proses pendaftaran mudah sekali, bisa dilakukan online. Dokumen
+                            diurus seluruhnya oleh tim Baitullah. Saya tinggal datang ke bandara dan berangkat.
+                            Pelayanan bintang 5!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/46?img=25" alt="Bpk Dedi" class="testimonial-avatar" />
+                            <div>
+                                <div class="testimonial-name">Bpk. Dedi Supriadi</div>
+                                <div class="testimonial-origin">Palembang · Umroh Reguler 2024</div>
+                            </div>
+                        </div>
+                        <div
+                            style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--clr-gray-100);display:flex;justify-content:space-between;align-items:center;">
+                            <span class="verified-badge"><i class="fa-solid fa-circle-check"
+                                    style="font-size:0.65rem;"></i> Terverifikasi</span>
+                            <span style="font-size:0.72rem;color:var(--clr-text-muted);">Oktober 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 8 -->
+                <div class="review-item" data-reveal="fade-up" data-delay="2">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Ustadz pembimbing kami luar biasa. Sabar, pengetahuannya dalam, dan
+                            selalu memastikan semua jamaah melakukan ibadah dengan benar. Itulah yang membuat Baitullah
+                            Travel beda dari yang lain."</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/46?img=60" alt="Ibu Rini" class="testimonial-avatar" />
+                            <div>
+                                <div class="testimonial-name">Ibu Rini Wulandari</div>
+                                <div class="testimonial-origin">Denpasar · Umroh VIP 2024</div>
+                            </div>
+                        </div>
+                        <div
+                            style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--clr-gray-100);display:flex;justify-content:space-between;align-items:center;">
+                            <span class="verified-badge"><i class="fa-solid fa-circle-check"
+                                    style="font-size:0.65rem;"></i> Terverifikasi</span>
+                            <span style="font-size:0.72rem;color:var(--clr-text-muted);">November 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 9 -->
+                <div class="review-item" data-reveal="fade-up" data-delay="3">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Harga transparan, tidak ada biaya tersembunyi. Semua fasilitas
+                            sesuai yang dijanjikan di brosur. Ini yang paling saya hargai dari Baitullah Travel —
+                            kejujuran dan profesionalisme mereka."</p>
+                        <div class="testimonial-author">
+                            <img src="https://i.pravatar.cc/46?img=33" alt="Bpk Budi" class="testimonial-avatar" />
+                            <div>
+                                <div class="testimonial-name">Bpk. Budi Santoso</div>
+                                <div class="testimonial-origin">Balikpapan · Umroh Reguler 2024</div>
+                            </div>
+                        </div>
+                        <div
+                            style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--clr-gray-100);display:flex;justify-content:space-between;align-items:center;">
+                            <span class="verified-badge"><i class="fa-solid fa-circle-check"
+                                    style="font-size:0.65rem;"></i> Terverifikasi</span>
+                            <span style="font-size:0.72rem;color:var(--clr-text-muted);">Desember 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /reviews-grid -->
+
+            <div style="text-align:center;margin-top:var(--space-8);" data-reveal="fade-up">
+                <button class="btn btn-outline btn-lg"
+                    onclick="this.textContent='Memuat...'; setTimeout(()=>this.textContent='Tidak ada ulasan lagi', 1200);">
+                    Muat Lebih Banyak Ulasan
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     DEPARTURE GALLERY
+     ══════════════════════════════════════════════════════ -->
+    <section class="section-py bg-off-white">
+        <div class="container">
+            <div class="section-header center" data-reveal="fade-up">
+                <div class="section-label">Galeri Keberangkatan</div>
+                <h2 class="section-title">Momen Berharga<br>Jamaah Kami</h2>
+                <p class="section-subtitle">
+                    Setiap keberangkatan adalah momen penuh haru dan kebahagiaan.
+                    Inilah sebagian dokumentasi perjalanan jamaah Baitullah Travel.
+                </p>
+            </div>
+
+            <div class="departure-gallery" data-reveal="fade-up">
+                <div class="dg-item tall">
+                    <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=600&q=80"
+                        alt="Jamaah berangkat" loading="lazy" style="height:100%;min-height:400px;" />
+                    <div class="dg-overlay">
+                        <div class="dg-caption">Keberangkatan Februari 2024</div>
+                    </div>
+                </div>
+                <div class="dg-item wide">
+                    <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=800&q=80" alt="Ka'bah"
+                        loading="lazy" style="height:220px;" />
+                    <div class="dg-overlay">
+                        <div class="dg-caption">Masjidil Haram, Makkah</div>
+                    </div>
+                </div>
+                <div class="dg-item">
+                    <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=400&q=80"
+                        alt="Jamaah berdoa" loading="lazy" style="height:220px;" />
+                    <div class="dg-overlay">
+                        <div class="dg-caption">Momen Khusyuk</div>
+                    </div>
+                </div>
+                <div class="dg-item">
+                    <img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=400&q=80"
+                        alt="Hotel Makkah" loading="lazy" style="height:220px;" />
+                    <div class="dg-overlay">
+                        <div class="dg-caption">Hotel Bintang 5, Makkah</div>
+                    </div>
+                </div>
+                <div class="dg-item">
+                    <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=400&q=80" alt="Turki"
+                        loading="lazy" style="height:220px;" />
+                    <div class="dg-overlay">
+                        <div class="dg-caption">Istanbul, Turki</div>
+                    </div>
+                </div>
+                <div class="dg-item">
+                    <img src="https://images.unsplash.com/photo-1609766857141-5b5b7428e7c2?w=400&q=80"
+                        alt="Paket keluarga" loading="lazy" style="height:220px;" />
+                    <div class="dg-overlay">
+                        <div class="dg-caption">Paket Keluarga 2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     PLATFORM RATINGS BANNER
+     ══════════════════════════════════════════════════════ -->
+    <section class="section-py">
+        <div class="container">
+            <div class="section-header center" data-reveal="fade-up">
+                <div class="section-label">Rating Multi-Platform</div>
+                <h2 class="section-title">Dipercaya di Berbagai<br>Platform Digital</h2>
+            </div>
+            <div class="platform-badges" data-reveal="scale">
+                <div class="platform-badge">
+                    <div class="platform-icon" style="background:#FFF0F0;">⭐</div>
+                    <div>
+                        <div class="platform-score">4.9 / 5</div>
+                        <div style="color:var(--clr-gold);font-size:0.8rem;">★★★★★</div>
+                        <div class="platform-name">Google Reviews (712 ulasan)</div>
+                    </div>
+                </div>
+                <div class="platform-badge">
+                    <div class="platform-icon" style="background:#F0F4FF;">📘</div>
+                    <div>
+                        <div class="platform-score">4.9 / 5</div>
+                        <div style="color:var(--clr-gold);font-size:0.8rem;">★★★★★</div>
+                        <div class="platform-name">Facebook Reviews (1.203 ulasan)</div>
+                    </div>
+                </div>
+                <div class="platform-badge">
+                    <div class="platform-icon" style="background:#FFF4F0;">📸</div>
+                    <div>
+                        <div class="platform-score">4.8 / 5</div>
+                        <div style="color:var(--clr-gold);font-size:0.8rem;">★★★★★</div>
+                        <div class="platform-name">Instagram (932 ulasan)</div>
+                    </div>
+                </div>
+                <div class="platform-badge">
+                    <div class="platform-icon" style="background:#F0FFF4;">💬</div>
+                    <div>
+                        <div class="platform-score">5.0 / 5</div>
+                        <div style="color:var(--clr-gold);font-size:0.8rem;">★★★★★</div>
+                        <div class="platform-name">WhatsApp Reviews (verified)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     CTA SECTION
+     ══════════════════════════════════════════════════════ -->
+    <section class="cta-section">
+        <div class="container" style="text-align:center;">
+            <div data-reveal="fade-up">
+                <div class="section-label" style="color:var(--clr-gold-lt);justify-content:center;margin-bottom:1rem;">
+                    Bergabung Bersama Kami
+                </div>
+                <h2
+                    style="font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,2.8rem);color:#fff;margin-bottom:1rem;line-height:1.2;">
+                    Jadilah Bagian dari Keluarga<br>Besar Baitullah Travel
+                </h2>
+                <p
+                    style="color:rgba(255,255,255,0.7);font-size:1rem;max-width:50ch;margin:0 auto 2rem;line-height:1.75;">
+                    Bergabunglah dengan lebih dari 10.000 jamaah yang telah mempercayakan
+                    perjalanan ibadah mereka kepada kami. Ibadah terbaik Anda dimulai dari sini.
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+                    <a href="booking.html" class="btn btn-gold btn-lg">
+                        <i class="fa-solid fa-kaaba"></i> Pesan Sekarang
+                    </a>
+                    <a href="packages.html" class="btn btn-outline-white btn-lg">
+                        Lihat Paket <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Footer ──────────────────────────────────────────── -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="navbar-logo" style="margin-bottom:1rem;">
+                            <div class="logo-icon">☪</div>
+                            <div>
+                                <div class="logo-text">Baitullah Travel</div>
+                                <div class="logo-tagline">Premium Umroh & Spiritual Journey</div>
+                            </div>
+                        </div>
+                        <p class="footer-brand-desc">Mitra terpercaya perjalanan ibadah umroh Anda. Berizin resmi,
+                            berpengalaman 12 tahun, melayani lebih dari 10.000 jamaah.</p>
+                        <div class="footer-socials">
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                            <a href="https://wa.me/6281234567890" class="social-link"><i
+                                    class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Paket Umroh</div>
+                        <ul class="footer-links">
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh Reguler</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh VIP</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh Ramadhan</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh Plus Turki</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Paket Keluarga</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Perusahaan</div>
+                        <ul class="footer-links">
+                            <li><a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Tentang Kami</a></li>
+                            <li><a href="testimonials.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Testimoni</a></li>
+                            <li><a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Kontak</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Hubungi Kami</div>
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon"><i class="fab fa-whatsapp"></i></div>
+                            <div>
+                                <div class="footer-contact-text" style="color:rgba(255,255,255,.85);font-weight:500;">
+                                    +62 812-3456-7890</div>
+                                <div class="footer-contact-text">Senin – Sabtu, 08.00 – 20.00</div>
+                            </div>
+                        </div>
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="footer-contact-text">info@baitullahtravel.co.id</div>
+                        </div>
+                        <div style="margin-top:1.25rem;">
+                            <a href="https://wa.me/6281234567890" class="btn btn-primary btn-sm" target="_blank"
+                                rel="noopener" style="width:100%;justify-content:center;"><i
+                                    class="fab fa-whatsapp"></i> Chat Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2025 Baitullah Travel. Seluruh hak cipta dilindungi undang-undang.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Kebijakan Privasi</a>
+                    <a href="#">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky WA -->
+    <div class="sticky-wa">
+        <span class="sticky-wa-label">Chat Sekarang</span>
+        <button class="sticky-wa-btn" data-phone="6281234567890"
+            data-message="Assalamu'alaikum, saya ingin bertanya tentang paket umroh." aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <!-- Sticky CTA Bar (mobile) -->
+    <div class="sticky-cta-bar">
+        <a href="https://wa.me/6281234567890" class="btn btn-outline" style="flex:1;justify-content:center;"
+            target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="booking.html" class="btn btn-primary" style="flex:1;justify-content:center;">Pesan Sekarang</a>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

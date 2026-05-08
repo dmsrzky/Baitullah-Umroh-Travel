@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Hubungi Baitullah Travel – konsultasi gratis, chat WhatsApp, atau kunjungi kantor kami. Tim kami siap membantu 24/7." />
+    <title>Kontak – Baitullah Travel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ══ LAYOUT: Form (kiri besar) | Sidebar (kanan ringkas) ══ */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: var(--space-8);
+            align-items: start;
+        }
+
+        /* ── Form card ── */
+        .cform-card {
+            background: var(--clr-white);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--clr-gray-100);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .cform-header {
+            background: linear-gradient(135deg, var(--clr-emerald-dk), var(--clr-emerald));
+            padding: var(--space-6) var(--space-8);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-8);
+        }
+
+        .cform-header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 99px;
+            padding: 0.3rem 0.85rem;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.6rem;
+        }
+
+        .cform-trust-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .cform-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .cform-body {
+            padding: var(--space-8);
+        }
+
+        .cform-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4);
+        }
+
+        .cform-grid .span-2 {
+            grid-column: span 2;
+        }
+
+        /* ── Sidebar (sticky) ── */
+        .contact-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            position: sticky;
+            top: 90px;
+        }
+
+        /* WA card */
+        .wa-card {
+            background: linear-gradient(135deg, #075E54, #128C7E);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wa-card::after {
+            content: '\f232';
+            font-family: 'Font Awesome 6 Brands';
+            position: absolute;
+            right: -0.5rem;
+            bottom: -1.5rem;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.05);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .wa-card-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .wa-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .wa-card-sub {
+            font-size: 0.81rem;
+            color: rgba(255, 255, 255, 0.72);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        /* Info list card */
+        .cinfo-card {
+            background: var(--clr-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--clr-gray-100);
+            box-shadow: var(--shadow-xs);
+            overflow: hidden;
+        }
+
+        .cinfo-card-title {
+            padding: var(--space-3) var(--space-5);
+            border-bottom: 1px solid var(--clr-gray-100);
+            font-family: var(--font-heading);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--clr-navy);
+        }
+
+        .cinfo-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            padding: var(--space-4) var(--space-5);
+            border-bottom: 1px solid var(--clr-gray-100);
+            transition: background var(--dur-fast);
+        }
+
+        .cinfo-item:last-child {
+            border-bottom: none;
+        }
+
+        .cinfo-item:hover {
+            background: var(--clr-off-white);
+        }
+
+        .cinfo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .cinfo-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--clr-text-muted);
+            margin-bottom: 0.15rem;
+        }
+
+        .cinfo-value {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--clr-navy);
+            line-height: 1.4;
+        }
+
+        .cinfo-value a {
+            color: var(--clr-navy);
+            transition: color var(--dur-fast);
+        }
+
+        .cinfo-value a:hover {
+            color: var(--clr-emerald);
+        }
+
+        .cinfo-sub {
+            font-size: 0.73rem;
+            color: var(--clr-text-muted);
+            margin-top: 1px;
+        }
+
+        /* Hours card */
+        .hours-card {
+            background: var(--clr-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--clr-gray-100);
+            box-shadow: var(--shadow-xs);
+            padding: var(--space-4) var(--space-5);
+        }
+
+        .hours-card-title {
+            font-family: var(--font-heading);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--clr-navy);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--clr-gray-100);
+            font-size: 0.81rem;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-day {
+            color: var(--clr-navy);
+            font-weight: 500;
+        }
+
+        .hours-time {
+            color: var(--clr-text-secondary);
+        }
+
+        .hours-badge {
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 0.12rem 0.4rem;
+            border-radius: 99px;
+            letter-spacing: 0.06em;
+        }
+
+        .hours-badge.open {
+            background: var(--clr-emerald-pale);
+            color: var(--clr-emerald);
+        }
+
+        .hours-badge.closed {
+            background: var(--clr-gray-50);
+            color: var(--clr-gray-400);
+        }
+
+        /* Map with embed */
+        .map-wrap {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 200px;
+            border: 1px solid var(--clr-gray-100);
+            position: relative;
+        }
+
+        .map-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            filter: saturate(0.85) contrast(1.05);
+        }
+
+        .map-label-chip {
+            position: absolute;
+            top: 0.65rem;
+            left: 0.65rem;
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: 0.35rem 0.65rem 0.35rem 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--clr-navy);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--clr-gray-100);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .map-label-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--clr-emerald);
+            flex-shrink: 0;
+            animation: pinPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pinPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(26, 107, 74, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(26, 107, 74, 0);
+            }
+        }
+
+        .map-btn-wrap {
+            position: absolute;
+            bottom: 0.6rem;
+            right: 0.6rem;
+            z-index: 2;
+        }
+
+        /* Cabang list */
+        .branch-card {
+            background: var(--clr-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--clr-gray-100);
+            box-shadow: var(--shadow-xs);
+            overflow: hidden;
+        }
+
+        .branch-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            padding: var(--space-3) var(--space-5);
+            border-bottom: 1px solid var(--clr-gray-100);
+        }
+
+        .branch-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Social links */
+        .socials-card {
+            background: var(--clr-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--clr-gray-100);
+            box-shadow: var(--shadow-xs);
+            padding: var(--space-4) var(--space-5);
+        }
+
+        .social-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.5rem 0.4rem;
+            border-radius: var(--radius-sm);
+            transition: background var(--dur-fast);
+            text-decoration: none;
+        }
+
+        .social-row:hover {
+            background: var(--clr-off-white);
+        }
+
+        .social-icon-box {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+        }
+
+        .social-row-name {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--clr-navy);
+            line-height: 1;
+        }
+
+        .social-row-count {
+            font-size: 0.7rem;
+            color: var(--clr-text-muted);
+            margin-top: 1px;
+        }
+
+        /* FAQ (below form) */
+        .contact-faq {
+            margin-top: var(--space-8);
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .contact-layout {
+                grid-template-columns: 1fr 320px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-sidebar .wa-card {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cform-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cform-grid .span-2 {
+                grid-column: span 1;
+            }
+
+            .cform-body {
+                padding: var(--space-5);
+            }
+
+            .cform-header {
+                padding: var(--space-5);
+            }
+
+            .cform-trust-list {
+                display: none;
+            }
+
+            .contact-sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-sidebar .wa-card {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── Navbar ──────────────────────────────────────────── -->
+    <nav class="navbar scrolled">
+        <div class="container navbar-inner">
+            <a href="index.html" class="navbar-logo">
+                <div class="logo-icon">☪</div>
+                <div>
+                    <div class="logo-text">Baitullah Travel</div>
+                    <div class="logo-tagline">Premium Umroh & Spiritual Journey</div>
+                </div>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="index.html" class="nav-link">Beranda</a></li>
+                <li><a href="packages.html" class="nav-link">Paket</a></li>
+                <li><a href="testimonials.html" class="nav-link">Testimoni</a></li>
+                <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+                <li><a href="contact.html" class="nav-link active">Kontak</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <a href="contact.html" class="btn btn-ghost btn-sm"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="booking.html" class="btn btn-primary btn-sm">Pesan Sekarang</a>
+                <button class="hamburger" aria-label="Toggle menu"
+                    aria-expanded="false"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-menu">
+        <a href="index.html" class="mobile-nav-link">Beranda</a>
+        <a href="packages.html" class="mobile-nav-link">Paket Umroh</a>
+        <a href="testimonials.html" class="mobile-nav-link">Testimoni</a>
+        <a href="about.html" class="mobile-nav-link">Tentang Kami</a>
+        <a href="contact.html" class="mobile-nav-link">Kontak</a>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:1rem;">
+            <a href="booking.html" class="btn btn-primary">Pesan Sekarang</a>
+            <a href="https://wa.me/6281234567890" class="btn btn-outline" target="_blank" rel="noopener"><i
+                    class="fab fa-whatsapp"></i> Chat WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- ══ HERO ══════════════════════════════════════════════ -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb" style="margin-bottom:1.5rem;" data-reveal="fade-up">
+                <a href="index.html">Beranda</a><span class="breadcrumb-sep">›</span><span>Kontak</span>
+            </div>
+            <div style="max-width:640px;">
+                <div class="section-label" style="color:var(--clr-gold-lt);" data-reveal="fade-up">Hubungi Kami</div>
+                <h1 style="font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);color:#fff;font-weight:300;line-height:1.1;margin-bottom:1rem;"
+                    data-reveal="fade-up" data-delay="1">
+                    Kami Siap <em>Membantu</em><br>Perjalanan Ibadah Anda
+                </h1>
+                <p style="color:rgba(255,255,255,0.75);font-size:1rem;line-height:1.75;max-width:52ch;"
+                    data-reveal="fade-up" data-delay="2">
+                    Hubungi tim kami via WhatsApp, telepon, atau isi formulir di bawah.
+                    Konsultasi gratis, tanpa tekanan, tanpa komitmen.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ MAIN CONTACT SECTION ════════════════════════════════ -->
+    <section class="section-py">
+        <div class="container">
+            <div class="contact-layout">
+
+                <!-- ══ KIRI: Form + FAQ ══════════════════════════════ -->
+                <div>
+
+                    <!-- Form Card -->
+                    <div class="cform-card" data-reveal="fade-up">
+                        <div class="cform-header">
+                            <div>
+                                <div class="cform-header-badge">
+                                    <i class="fa-solid fa-clock"></i> Respons dalam 1×24 Jam
+                                </div>
+                                <h2
+                                    style="font-family:var(--font-heading);font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:0.4rem;line-height:1.25;">
+                                    Kirim Pesan ke Kami
+                                </h2>
+                                <p
+                                    style="font-size:0.84rem;color:rgba(255,255,255,0.75);line-height:1.65;max-width:42ch;">
+                                    Isi formulir dan tim kami akan menghubungi Anda dengan informasi yang dibutuhkan.
+                                </p>
+                            </div>
+                            <div class="cform-trust-list">
+                                <div class="cform-trust-item"><i class="fa-solid fa-shield-halved"
+                                        style="color:var(--clr-gold-lt);"></i> Data aman & terenkripsi</div>
+                                <div class="cform-trust-item"><i class="fa-solid fa-circle-check"
+                                        style="color:var(--clr-gold-lt);"></i> Konsultasi 100% gratis</div>
+                                <div class="cform-trust-item"><i class="fa-solid fa-handshake"
+                                        style="color:var(--clr-gold-lt);"></i> Tanpa kewajiban daftar</div>
+                            </div>
+                        </div>
+
+                        <div class="cform-body">
+                            <form id="contactForm" novalidate>
+                                <div class="cform-grid">
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="cName">Nama Lengkap <span>*</span></label>
+                                        <input type="text" id="cName" name="name" class="form-input"
+                                            placeholder="Nama Anda" required />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="cPhone">Nomor WhatsApp <span>*</span></label>
+                                        <input type="tel" id="cPhone" name="phone" class="form-input"
+                                            placeholder="08xx-xxxx-xxxx" required />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="cEmail">Email</label>
+                                        <input type="email" id="cEmail" name="email" class="form-input"
+                                            placeholder="nama@email.com" />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="cCity">Kota Asal</label>
+                                        <select id="cCity" name="city" class="form-select">
+                                            <option value="">-- Pilih Kota --</option>
+                                            <option>Jakarta</option>
+                                            <option>Surabaya</option>
+                                            <option>Bandung</option>
+                                            <option>Medan</option>
+                                            <option>Makassar</option>
+                                            <option>Semarang</option>
+                                            <option>Yogyakarta</option>
+                                            <option>Palembang</option>
+                                            <option>Lainnya</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="cSubject">Topik Pertanyaan <span>*</span></label>
+                                        <select id="cSubject" name="subject" class="form-select" required>
+                                            <option value="">-- Pilih Topik --</option>
+                                            <option>Informasi Paket Umroh</option>
+                                            <option>Harga & Pembayaran</option>
+                                            <option>Proses Pendaftaran</option>
+                                            <option>Visa & Dokumen</option>
+                                            <option>Jadwal Keberangkatan</option>
+                                            <option>Kerjasama / Agen</option>
+                                            <option>Lainnya</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="cPackage">Paket yang Diminati</label>
+                                        <select id="cPackage" name="package" class="form-select">
+                                            <option value="">-- Pilih Paket --</option>
+                                            <option>Umroh Reguler</option>
+                                            <option>Umroh VIP</option>
+                                            <option>Umroh Ramadhan</option>
+                                            <option>Umroh Plus Turki</option>
+                                            <option>Paket Keluarga</option>
+                                            <option>Belum tahu, butuh saran</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group span-2">
+                                        <label class="form-label" for="cMessage">Pesan / Pertanyaan
+                                            <span>*</span></label>
+                                        <textarea id="cMessage" name="message" class="form-textarea" rows="5"
+                                            placeholder="Tulis pertanyaan atau pesan Anda di sini. Semakin detail, semakin cepat kami bisa membantu..."
+                                            required></textarea>
+                                    </div>
+
+                                    <div class="form-group span-2">
+                                        <button type="submit" class="btn btn-primary btn-lg"
+                                            style="width:100%;justify-content:center;">
+                                            <i class="fa-solid fa-paper-plane"></i> Kirim Pesan Sekarang
+                                        </button>
+                                        <p
+                                            style="text-align:center;font-size:0.78rem;color:var(--clr-text-muted);margin-top:0.75rem;">
+                                            Lebih cepat? Langsung chat via
+                                            <a href="https://wa.me/6281234567890" target="_blank"
+                                                style="color:var(--clr-emerald);font-weight:600;">WhatsApp →</a>
+                                        </p>
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- FAQ below form -->
+                    <div class="contact-faq" data-reveal="fade-up">
+                        <div style="margin-bottom:1.5rem;">
+                            <div class="section-label">FAQ</div>
+                            <h3 style="font-family:var(--font-heading);font-size:1.4rem;color:var(--clr-navy);">
+                                Pertanyaan yang Sering Ditanyakan</h3>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Berapa lama proses pendaftaran umroh?<span
+                                    class="faq-icon">+</span></button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">Setelah formulir diterima, tim kami menghubungi Anda dalam
+                                    1×24 jam. Proses pendaftaran lengkap hingga konfirmasi keberangkatan biasanya 3–7
+                                    hari kerja.</div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Apakah ada kantor yang bisa dikunjungi langsung?<span
+                                    class="faq-icon">+</span></button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">Ya, kami punya kantor pusat di Surabaya dan cabang di
+                                    Jakarta, Bandung, dan Medan. Disarankan buat janji via WhatsApp terlebih dahulu agar
+                                    tidak menunggu lama.</div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Apakah konsultasi benar-benar gratis?<span
+                                    class="faq-icon">+</span></button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">100% gratis tanpa syarat apapun. Kami dengan senang hati
+                                    menjawab semua pertanyaan tentang paket, harga, dokumen, maupun jadwal — tanpa
+                                    kewajiban mendaftar.</div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Bagaimana jika ada pertanyaan saat sedang di Arab Saudi?<span
+                                    class="faq-icon">+</span></button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">Tim pembimbing selalu bersama rombongan selama di Tanah
+                                    Suci. Kami juga memiliki nomor darurat khusus aktif 24 jam untuk jamaah yang sedang
+                                    dalam perjalanan.</div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">Apakah tersedia layanan jemput di bandara?<span
+                                    class="faq-icon">+</span></button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">Ya, tersedia di bandara Juanda (Surabaya), Soekarno-Hatta
+                                    (Jakarta), dan Kualanamu (Medan). Detail jadwal dan titik kumpul dikomunikasikan H-7
+                                    sebelum keberangkatan.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini CTA strip — fills space below FAQ -->
+                    <div style="
+          margin-top: var(--space-8);
+          background: linear-gradient(135deg, var(--clr-navy) 0%, var(--clr-navy-md) 60%, var(--clr-emerald-dk) 100%);
+          border-radius: var(--radius-xl);
+          padding: var(--space-8) var(--space-8);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--space-6);
+          flex-wrap: wrap;
+          position: relative;
+          overflow: hidden;
+        " data-reveal="fade-up">
+                        <!-- Decorative circle -->
+                        <div
+                            style="position:absolute;right:-2rem;bottom:-2rem;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.03);pointer-events:none;">
+                        </div>
+                        <div style="position:relative;z-index:1;">
+                            <div
+                                style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--clr-gold-lt);font-weight:600;margin-bottom:0.5rem;">
+                                Siap Berangkat?</div>
+                            <h3
+                                style="font-family:var(--font-heading);font-size:1.3rem;font-weight:600;color:#fff;margin-bottom:0.4rem;line-height:1.3;">
+                                Pesan Paket Umroh<br>Anda Sekarang
+                            </h3>
+                            <p style="font-size:0.84rem;color:rgba(255,255,255,0.65);line-height:1.65;max-width:38ch;">
+                                Proses mudah, harga transparan, tim kami siap memandu setiap langkah perjalanan Anda.
+                            </p>
+                        </div>
+                        <div
+                            style="display:flex;flex-direction:column;gap:0.65rem;flex-shrink:0;position:relative;z-index:1;">
+                            <a href="booking.html" class="btn btn-gold">
+                                <i class="fa-solid fa-kaaba"></i> Pesan Sekarang
+                            </a>
+                            <a href="packages.html" class="btn btn-outline-white btn-sm"
+                                style="justify-content:center;">
+                                Lihat Semua Paket →
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Trust strip -->
+                    <div style="
+          margin-top: var(--space-5);
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: var(--space-3);
+        " data-reveal="fade-up">
+                        <div
+                            style="background:var(--clr-white);border:1px solid var(--clr-gray-100);border-radius:var(--radius-md);padding:var(--space-4) var(--space-4);text-align:center;box-shadow:var(--shadow-xs);">
+                            <div style="font-size:1.4rem;margin-bottom:0.3rem;">🏛️</div>
+                            <div style="font-size:0.75rem;font-weight:700;color:var(--clr-navy);">PPIU Kemenag RI</div>
+                            <div style="font-size:0.68rem;color:var(--clr-text-muted);">Berizin Resmi</div>
+                        </div>
+                        <div
+                            style="background:var(--clr-white);border:1px solid var(--clr-gray-100);border-radius:var(--radius-md);padding:var(--space-4) var(--space-4);text-align:center;box-shadow:var(--shadow-xs);">
+                            <div style="font-size:1.4rem;margin-bottom:0.3rem;">⭐</div>
+                            <div style="font-size:0.75rem;font-weight:700;color:var(--clr-navy);">Rating 4.9/5</div>
+                            <div style="font-size:0.68rem;color:var(--clr-text-muted);">2.800+ Ulasan</div>
+                        </div>
+                        <div
+                            style="background:var(--clr-white);border:1px solid var(--clr-gray-100);border-radius:var(--radius-md);padding:var(--space-4) var(--space-4);text-align:center;box-shadow:var(--shadow-xs);">
+                            <div style="font-size:1.4rem;margin-bottom:0.3rem;">🤝</div>
+                            <div style="font-size:0.75rem;font-weight:700;color:var(--clr-navy);">10.000+ Jamaah</div>
+                            <div style="font-size:0.68rem;color:var(--clr-text-muted);">Telah Diberangkatkan</div>
+                        </div>
+                    </div>
+
+                </div><!-- /kiri -->
+
+                <!-- ══ KANAN: Sidebar Info ════════════════════════════ -->
+                <div class="contact-sidebar">
+
+                    <!-- WA CTA -->
+                    <div class="wa-card" data-reveal="fade-left">
+                        <div class="wa-card-label">Cara Tercepat</div>
+                        <div class="wa-card-title">Chat via WhatsApp</div>
+                        <div class="wa-card-sub">Respons rata-rata 15 menit di jam kerja. Langsung terhubung dengan tim
+                            kami.</div>
+                        <a href="https://wa.me/6281234567890?text=Assalamu'alaikum%2C%20saya%20ingin%20konsultasi%20paket%20umroh."
+                            target="_blank" rel="noopener" class="btn"
+                            style="background:#25D366;color:#fff;width:100%;justify-content:center;font-weight:700;box-shadow:0 4px 16px rgba(37,211,102,0.3);">
+                            <i class="fab fa-whatsapp" style="font-size:1.1rem;"></i> Chat Sekarang
+                        </a>
+                    </div>
+
+                    <!-- Kontak Info -->
+                    <div class="cinfo-card" data-reveal="fade-left" data-delay="1">
+                        <div class="cinfo-card-title">Informasi Kontak</div>
+                        <div class="cinfo-item">
+                            <div class="cinfo-icon" style="background:#E8F5E9;"><i class="fab fa-whatsapp"
+                                    style="color:#25D366;"></i></div>
+                            <div>
+                                <div class="cinfo-label">WhatsApp</div>
+                                <div class="cinfo-value"><a href="https://wa.me/6281234567890" target="_blank">+62
+                                        812-3456-7890</a></div>
+                                <div class="cinfo-sub">Aktif 24/7</div>
+                            </div>
+                        </div>
+                        <div class="cinfo-item">
+                            <div class="cinfo-icon" style="background:var(--clr-emerald-pale);"><i
+                                    class="fa-solid fa-phone" style="color:var(--clr-emerald);"></i></div>
+                            <div>
+                                <div class="cinfo-label">Telepon</div>
+                                <div class="cinfo-value"><a href="tel:+62315551234">+62 31 555-1234</a></div>
+                                <div class="cinfo-sub">Senin–Sabtu 08.00–17.00</div>
+                            </div>
+                        </div>
+                        <div class="cinfo-item">
+                            <div class="cinfo-icon" style="background:var(--clr-gold-pale);"><i
+                                    class="fa-solid fa-envelope" style="color:var(--clr-gold-dk);"></i></div>
+                            <div>
+                                <div class="cinfo-label">Email</div>
+                                <div class="cinfo-value"><a
+                                        href="mailto:info@baitullahtravel.co.id">info@baitullahtravel.co.id</a></div>
+                                <div class="cinfo-sub">Balasan dalam 1×24 jam</div>
+                            </div>
+                        </div>
+                        <div class="cinfo-item">
+                            <div class="cinfo-icon" style="background:var(--clr-off-white);"><i
+                                    class="fa-solid fa-location-dot" style="color:var(--clr-navy);"></i></div>
+                            <div>
+                                <div class="cinfo-label">Kantor Pusat</div>
+                                <div class="cinfo-value">Jl. Raya Darmo No. 88</div>
+                                <div class="cinfo-sub">Surabaya, Jawa Timur 60265</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map — Google Maps Embed -->
+                    <div class="map-wrap" data-reveal="fade-left" data-delay="1">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.5744383985905!2d112.73404297499205!3d-7.280832292718738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fbf8381ac47f%3A0x2c08bcf9e4a5ca5!2sJl.%20Raya%20Darmo%2C%20Surabaya!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                            title="Lokasi Baitullah Travel">
+                        </iframe>
+                        <!-- Label chip overlay -->
+                        <div class="map-label-chip">
+                            <div class="map-label-dot"></div>
+                            Baitullah Travel · Jl. Raya Darmo No. 88
+                        </div>
+                        <!-- Open Maps button -->
+                        <div class="map-btn-wrap">
+                            <a href="https://maps.google.com/?q=Jl+Raya+Darmo+88+Surabaya" target="_blank"
+                                rel="noopener" class="btn btn-primary btn-sm">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Maps
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Jam Operasional -->
+                    <div class="hours-card" data-reveal="fade-left" data-delay="2">
+                        <div class="hours-card-title">
+                            <i class="fa-solid fa-clock" style="color:var(--clr-emerald);"></i> Jam Operasional
+                        </div>
+
+                        <!-- Real-time status banner -->
+                        <div id="storeStatus" style="
+            display:flex; align-items:center; gap:0.5rem;
+            padding:0.55rem 0.75rem;
+            border-radius:var(--radius-sm);
+            margin-bottom:0.75rem;
+            font-size:0.8rem;
+            font-weight:600;
+            transition: all 0.3s ease;
+          ">
+                            <span id="statusDot" style="width:8px;height:8px;border-radius:50%;flex-shrink:0;"></span>
+                            <span id="statusText"></span>
+                        </div>
+
+                        <div class="hours-row"><span class="hours-day">Senin – Jumat</span><span
+                                class="hours-time">08.00 – 20.00</span><span class="hours-badge open">Buka</span></div>
+                        <div class="hours-row"><span class="hours-day">Sabtu</span><span class="hours-time">08.00 –
+                                17.00</span><span class="hours-badge open">Buka</span></div>
+                        <div class="hours-row"><span class="hours-day">Minggu</span><span class="hours-time">09.00 –
+                                14.00</span><span class="hours-badge open">Buka</span></div>
+                        <div class="hours-row"><span class="hours-day">Hari Libur</span><span
+                                class="hours-time">–</span><span class="hours-badge closed">Tutup</span></div>
+                        <div
+                            style="margin-top:0.65rem;padding:0.5rem 0.65rem;background:var(--clr-emerald-pale);border-radius:var(--radius-sm);font-size:0.75rem;color:var(--clr-emerald);">
+                            <i class="fab fa-whatsapp"></i> <strong>WhatsApp aktif 24/7</strong> termasuk hari libur
+                        </div>
+                    </div>
+
+                    <!-- Kantor Cabang -->
+                    <div class="branch-card" data-reveal="fade-left" data-delay="2">
+                        <div class="cinfo-card-title">Kantor Cabang</div>
+                        <div class="branch-item">
+                            <i class="fa-solid fa-location-dot"
+                                style="color:var(--clr-emerald);margin-top:3px;font-size:0.78rem;flex-shrink:0;"></i>
+                            <div>
+                                <div style="font-size:0.82rem;font-weight:600;color:var(--clr-navy);">Jakarta</div>
+                                <div style="font-size:0.73rem;color:var(--clr-text-muted);">Jl. Sudirman No. 45, Jakarta
+                                    Pusat</div>
+                                <div style="font-size:0.73rem;color:var(--clr-emerald);margin-top:1px;">+62 21 555-6789
+                                </div>
+                            </div>
+                        </div>
+                        <div class="branch-item">
+                            <i class="fa-solid fa-location-dot"
+                                style="color:var(--clr-emerald);margin-top:3px;font-size:0.78rem;flex-shrink:0;"></i>
+                            <div>
+                                <div style="font-size:0.82rem;font-weight:600;color:var(--clr-navy);">Bandung</div>
+                                <div style="font-size:0.73rem;color:var(--clr-text-muted);">Jl. Asia Afrika No. 12,
+                                    Bandung</div>
+                                <div style="font-size:0.73rem;color:var(--clr-emerald);margin-top:1px;">+62 22 555-4321
+                                </div>
+                            </div>
+                        </div>
+                        <div class="branch-item">
+                            <i class="fa-solid fa-location-dot"
+                                style="color:var(--clr-emerald);margin-top:3px;font-size:0.78rem;flex-shrink:0;"></i>
+                            <div>
+                                <div style="font-size:0.82rem;font-weight:600;color:var(--clr-navy);">Medan</div>
+                                <div style="font-size:0.73rem;color:var(--clr-text-muted);">Jl. Gatot Subroto No. 77,
+                                    Medan</div>
+                                <div style="font-size:0.73rem;color:var(--clr-emerald);margin-top:1px;">+62 61 555-8890
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="socials-card" data-reveal="fade-left" data-delay="3">
+                        <div
+                            style="font-family:var(--font-heading);font-size:0.88rem;font-weight:600;color:var(--clr-navy);margin-bottom:0.6rem;">
+                            Temukan Kami</div>
+                        <a href="#" class="social-row">
+                            <div class="social-icon-box"
+                                style="background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);"><i
+                                    class="fab fa-instagram"></i></div>
+                            <div>
+                                <div class="social-row-name">@baitullahtravel</div>
+                                <div class="social-row-count">42.5K Pengikut</div>
+                            </div>
+                        </a>
+                        <a href="#" class="social-row">
+                            <div class="social-icon-box" style="background:#4267B2;"><i class="fab fa-facebook-f"></i>
+                            </div>
+                            <div>
+                                <div class="social-row-name">Baitullah Travel</div>
+                                <div class="social-row-count">28.3K Suka</div>
+                            </div>
+                        </a>
+                        <a href="#" class="social-row">
+                            <div class="social-icon-box" style="background:#FF0000;"><i class="fab fa-youtube"></i>
+                            </div>
+                            <div>
+                                <div class="social-row-name">Baitullah Travel Official</div>
+                                <div class="social-row-count">18.7K Subscriber</div>
+                            </div>
+                        </a>
+                        <a href="#" class="social-row">
+                            <div class="social-icon-box" style="background:#000;"><i class="fab fa-tiktok"></i></div>
+                            <div>
+                                <div class="social-row-name">@baitullahtravel</div>
+                                <div class="social-row-count">91.2K Pengikut</div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div><!-- /sidebar -->
+            </div><!-- /contact-layout -->
+        </div>
+    </section>
+
+    <!-- ══ CTA ════════════════════════════════════════════════ -->
+    <section class="cta-section">
+        <div class="container" style="text-align:center;">
+            <div data-reveal="fade-up">
+                <div class="section-label" style="color:var(--clr-gold-lt);justify-content:center;margin-bottom:1rem;">
+                    Siap Berangkat?</div>
+                <h2
+                    style="font-family:var(--font-heading);font-size:clamp(1.8rem,4vw,2.8rem);color:#fff;margin-bottom:1rem;line-height:1.2;">
+                    Jangan Tunda Lagi —<br>Tanah Suci Menunggu Anda
+                </h2>
+                <p
+                    style="color:rgba(255,255,255,0.7);font-size:1rem;max-width:50ch;margin:0 auto 2rem;line-height:1.75;">
+                    Mulailah langkah pertama perjalanan suci Anda hari ini bersama Baitullah Travel.
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+                    <a href="booking.html" class="btn btn-gold btn-lg"><i class="fa-solid fa-kaaba"></i> Pesan
+                        Sekarang</a>
+                    <a href="packages.html" class="btn btn-outline-white btn-lg">Lihat Paket <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="navbar-logo" style="margin-bottom:1rem;">
+                            <div class="logo-icon">☪</div>
+                            <div>
+                                <div class="logo-text">Baitullah Travel</div>
+                                <div class="logo-tagline">Premium Umroh & Spiritual Journey</div>
+                            </div>
+                        </div>
+                        <p class="footer-brand-desc">Mitra terpercaya perjalanan ibadah umroh Anda. Berizin resmi,
+                            berpengalaman 12 tahun, melayani lebih dari 10.000 jamaah.</p>
+                        <div class="footer-socials">
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                            <a href="https://wa.me/6281234567890" class="social-link"><i
+                                    class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Paket Umroh</div>
+                        <ul class="footer-links">
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh Reguler</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh VIP</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh Ramadhan</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Paket Keluarga</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Perusahaan</div>
+                        <ul class="footer-links">
+                            <li><a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Tentang Kami</a></li>
+                            <li><a href="testimonials.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Testimoni</a></li>
+                            <li><a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Kontak</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Hubungi Kami</div>
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon"><i class="fab fa-whatsapp"></i></div>
+                            <div>
+                                <div class="footer-contact-text" style="color:rgba(255,255,255,.85);font-weight:500;">
+                                    +62 812-3456-7890</div>
+                                <div class="footer-contact-text">Senin – Sabtu, 08.00 – 20.00</div>
+                            </div>
+                        </div>
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="footer-contact-text">info@baitullahtravel.co.id</div>
+                        </div>
+                        <div style="margin-top:1.25rem;"><a href="https://wa.me/6281234567890"
+                                class="btn btn-primary btn-sm" target="_blank" rel="noopener"
+                                style="width:100%;justify-content:center;"><i class="fab fa-whatsapp"></i> Chat
+                                Sekarang</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2025 Baitullah Travel. Seluruh hak cipta dilindungi undang-undang.</p>
+                <div class="footer-bottom-links"><a href="#">Kebijakan Privasi</a><a href="#">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="sticky-wa"><span class="sticky-wa-label">Chat Sekarang</span><button class="sticky-wa-btn"
+            data-phone="6281234567890" data-message="Assalamu'alaikum, saya ingin berkonsultasi tentang paket umroh."
+            aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></button></div>
+    <div class="sticky-cta-bar"><a href="https://wa.me/6281234567890" class="btn btn-outline"
+            style="flex:1;justify-content:center;" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>
+            WhatsApp</a><a href="booking.html" class="btn btn-primary" style="flex:1;justify-content:center;">Pesan
+            Sekarang</a></div>
+
+    <script src="js/script.js"></script>
+    <script>
+        /* ── Real-time store open/closed status ── */
+        (function initStoreStatus() {
+            const statusEl = document.getElementById('storeStatus');
+            const dotEl = document.getElementById('statusDot');
+            const textEl = document.getElementById('statusText');
+            if (!statusEl || !dotEl || !textEl) return;
+
+            // Schedule: [day(0=Sun..6=Sat), openHour, openMin, closeHour, closeMin]
+            const schedule = {
+                1: { open: [8, 0], close: [20, 0] }, // Senin
+                2: { open: [8, 0], close: [20, 0] }, // Selasa
+                3: { open: [8, 0], close: [20, 0] }, // Rabu
+                4: { open: [8, 0], close: [20, 0] }, // Kamis
+                5: { open: [8, 0], close: [20, 0] }, // Jumat
+                6: { open: [8, 0], close: [17, 0] }, // Sabtu
+                0: { open: [9, 0], close: [14, 0] }, // Minggu
+            };
+
+            function pad(n) { return String(n).padStart(2, '0'); }
+
+            function update() {
+                // Use WIB (UTC+7)
+                const now = new Date();
+                const wibMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (7 * 3600000);
+                const wib = new Date(wibMs);
+                const day = wib.getDay();
+                const h = wib.getHours();
+                const m = wib.getMinutes();
+                const totalM = h * 60 + m;
+
+                const today = schedule[day];
+                const openM = today ? today.open[0] * 60 + today.open[1] : 0;
+                const closeM = today ? today.close[0] * 60 + today.close[1] : 0;
+                const isOpen = today && totalM >= openM && totalM < closeM;
+
+                if (isOpen) {
+                    // OPEN state
+                    statusEl.style.background = '#F0FFF4';
+                    statusEl.style.border = '1px solid #9AE6B4';
+                    dotEl.style.background = '#38A169';
+                    dotEl.style.boxShadow = '0 0 0 3px rgba(56,161,105,0.2)';
+                    const minsLeft = closeM - totalM;
+                    const hLeft = Math.floor(minsLeft / 60);
+                    const mLeft = minsLeft % 60;
+                    const closeStr = pad(today.close[0]) + '.' + pad(today.close[1]);
+                    textEl.style.color = '#276749';
+                    if (minsLeft <= 60) {
+                        textEl.innerHTML = `Toko <strong>Buka</strong> — Tutup ${minsLeft} menit lagi (${closeStr} WIB)`;
+                    } else {
+                        textEl.innerHTML = `Toko <strong>Buka Sekarang</strong> — Tutup pukul ${closeStr} WIB`;
+                    }
+                } else {
+                    // CLOSED state — find next open day
+                    statusEl.style.background = '#FFF5F5';
+                    statusEl.style.border = '1px solid #FEB2B2';
+                    dotEl.style.background = '#E53E3E';
+                    dotEl.style.boxShadow = '0 0 0 3px rgba(229,62,62,0.15)';
+                    textEl.style.color = '#C53030';
+
+                    // Find next opening
+                    let nextDay = null, daysAhead = 0;
+                    for (let i = 1; i <= 7; i++) {
+                        const d = (day + i) % 7;
+                        if (schedule[d]) { nextDay = d; daysAhead = i; break; }
+                    }
+                    const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+                    if (nextDay !== null) {
+                        const nextOpen = pad(schedule[nextDay].open[0]) + '.' + pad(schedule[nextDay].open[1]);
+                        const label = daysAhead === 1 ? 'Besok' : dayNames[nextDay];
+                        textEl.innerHTML = `Toko <strong>Sedang Tutup</strong> — Buka ${label} pukul ${nextOpen} WIB`;
+                    } else {
+                        textEl.innerHTML = `Toko <strong>Sedang Tutup</strong>`;
+                    }
+                }
+            }
+
+            update();
+            // Refresh every minute
+            setInterval(update, 60000);
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Pilihan paket umroh premium Baitullah Travel – Reguler, VIP, Ramadhan, Plus Turki, dan Keluarga. Harga transparan, fasilitas terbaik." />
+    <title>Paket Umroh – Baitullah Travel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ── Page-specific ── */
+
+        /* Search bar */
+        .search-wrap {
+            position: relative;
+            max-width: 420px;
+        }
+
+        .search-wrap .fa-magnifying-glass {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--clr-text-muted);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        #packageSearch {
+            padding-left: 2.6rem;
+            border-radius: var(--radius-full);
+        }
+
+        /* Filter + search bar row */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            margin-bottom: var(--space-8);
+            padding: var(--space-5) var(--space-6);
+            background: var(--clr-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--clr-gray-100);
+            box-shadow: var(--shadow-xs);
+        }
+
+        /* Packages grid */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-6);
+        }
+
+        /* Full-width package card (horizontal) */
+        .pkg-card-h {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            background: var(--clr-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--clr-gray-100);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: all var(--dur-base) var(--ease-smooth);
+        }
+
+        .pkg-card-h:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .pkg-card-h.featured {
+            border: 2px solid var(--clr-gold);
+        }
+
+        .pkg-card-h .pkg-img-wrap {
+            aspect-ratio: auto;
+            height: 100%;
+            min-height: 260px;
+        }
+
+        /* Features checklist in pkg card */
+        .pkg-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.35rem 1rem;
+            margin-block: var(--space-4);
+        }
+
+        .pkg-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            color: var(--clr-text-secondary);
+        }
+
+        .pkg-feature-item .fa-circle-check {
+            color: var(--clr-emerald);
+            font-size: 0.75rem;
+        }
+
+        /* Compare section */
+        .compare-wrap {
+            overflow-x: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* FAQ section */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-8);
+            align-items: start;
+        }
+
+        /* Promo timer */
+        .promo-timer {
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        .timer-block {
+            text-align: center;
+            background: var(--clr-navy);
+            color: #fff;
+            border-radius: var(--radius-sm);
+            padding: 0.5rem 0.75rem;
+            min-width: 52px;
+        }
+
+        .timer-num {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--clr-gold-lt);
+        }
+
+        .timer-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.55);
+            margin-top: 2px;
+        }
+
+        /* Sold out overlay */
+        .pkg-sold-out {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 30, 58, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(2px);
+        }
+
+        .pkg-sold-out span {
+            background: #fff;
+            color: var(--clr-navy);
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.5rem 1.25rem;
+            border-radius: var(--radius-full);
+        }
+
+        @media (max-width: 1024px) {
+            .packages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pkg-card-h {
+                grid-template-columns: 260px 1fr;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pkg-card-h {
+                grid-template-columns: 1fr;
+            }
+
+            .pkg-card-h .pkg-img-wrap {
+                min-height: 200px;
+                height: 200px;
+            }
+
+            .pkg-features {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-wrap {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── Navbar ──────────────────────────────────────────── -->
+    <nav class="navbar scrolled" role="navigation" aria-label="Main navigation">
+        <div class="container navbar-inner">
+            <a href="index.html" class="navbar-logo">
+                <div class="logo-icon">☪</div>
+                <div>
+                    <div class="logo-text">Baitullah Travel</div>
+                    <div class="logo-tagline">Premium Umroh & Spiritual Journey</div>
+                </div>
+            </a>
+            <ul class="navbar-nav" role="list">
+                <li><a href="index.html" class="nav-link">Beranda</a></li>
+                <li><a href="packages.html" class="nav-link active">Paket</a></li>
+                <li><a href="testimonials.html" class="nav-link">Testimoni</a></li>
+                <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+                <li><a href="contact.html" class="nav-link">Kontak</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <a href="contact.html" class="btn btn-ghost btn-sm"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="booking.html" class="btn btn-primary btn-sm">Pesan Sekarang</a>
+                <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── Mobile Menu ─────────────────────────────────────── -->
+    <div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+        <a href="index.html" class="mobile-nav-link">Beranda</a>
+        <a href="packages.html" class="mobile-nav-link">Paket Umroh</a>
+        <a href="testimonials.html" class="mobile-nav-link">Testimoni</a>
+        <a href="about.html" class="mobile-nav-link">Tentang Kami</a>
+        <a href="contact.html" class="mobile-nav-link">Kontak</a>
+        <div style="margin-top:auto; display:flex; flex-direction:column; gap:1rem;">
+            <a href="booking.html" class="btn btn-primary">Pesan Sekarang</a>
+            <a href="https://wa.me/6281234567890" class="btn btn-outline" target="_blank" rel="noopener"><i
+                    class="fab fa-whatsapp"></i> Chat WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+     HERO BANNER
+     ══════════════════════════════════════════════════════ -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="breadcrumb" style="margin-bottom:1.5rem;" data-reveal="fade-up">
+                <a href="index.html">Beranda</a>
+                <span class="breadcrumb-sep">›</span>
+                <span>Paket Umroh</span>
+            </div>
+            <div style="max-width: 680px;">
+                <div class="section-label" style="color:var(--clr-gold-lt);" data-reveal="fade-up">
+                    Pilihan Paket Terlengkap
+                </div>
+                <h1 class="hero-title" style="font-size:clamp(2rem,5vw,3.5rem); margin-bottom:1rem;"
+                    data-reveal="fade-up" data-delay="1">
+                    Temukan Paket <em>Umroh</em><br>yang Tepat untuk Anda
+                </h1>
+                <p class="hero-subtitle" data-reveal="fade-up" data-delay="2">
+                    Dari paket reguler hingga VIP eksklusif — setiap paket dirancang dengan detail,
+                    fasilitas terbaik, dan harga yang sepenuhnya transparan.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.75rem;" data-reveal="fade-up"
+                    data-delay="3">
+                    <a href="#all-packages" class="btn btn-gold btn-lg">Lihat Semua Paket</a>
+                    <a href="contact.html" class="btn btn-outline-white">Konsultasi Gratis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     PROMO BANNER
+     ══════════════════════════════════════════════════════ -->
+    <section style="padding-block: var(--space-8);">
+        <div class="container">
+            <div class="promo-banner" data-reveal="scale">
+                <div>
+                    <div class="promo-label">🔥 Promo Terbatas</div>
+                    <h3
+                        style="font-family:var(--font-heading); font-size:1.4rem; color:var(--clr-navy); margin-bottom:0.4rem;">
+                        Diskon Hingga 15% untuk Paket Ramadhan 2025
+                    </h3>
+                    <p style="font-size:0.88rem; color:var(--clr-text-secondary); max-width:50ch;">
+                        Daftar sebelum 30 Maret 2025 dan hemat jutaan rupiah. Kuota terbatas — jangan sampai terlewat!
+                    </p>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; gap:0.75rem; flex-shrink:0;">
+                    <p
+                        style="font-size:0.75rem; font-weight:600; color:var(--clr-text-muted); text-transform:uppercase; letter-spacing:0.08em;">
+                        Berakhir dalam</p>
+                    <div class="promo-timer" id="promoTimer">
+                        <div class="timer-block">
+                            <div class="timer-num" id="timerD">12</div>
+                            <div class="timer-label">Hari</div>
+                        </div>
+                        <div class="timer-block">
+                            <div class="timer-num" id="timerH">08</div>
+                            <div class="timer-label">Jam</div>
+                        </div>
+                        <div class="timer-block">
+                            <div class="timer-num" id="timerM">45</div>
+                            <div class="timer-label">Menit</div>
+                        </div>
+                        <div class="timer-block">
+                            <div class="timer-num" id="timerS">30</div>
+                            <div class="timer-label">Detik</div>
+                        </div>
+                    </div>
+                    <a href="booking.html?pkg=umroh-ramadhan" class="btn btn-primary btn-sm"
+                        style="width:100%; justify-content:center;">
+                        Klaim Promo Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     FILTER + SEARCH BAR
+     ══════════════════════════════════════════════════════ -->
+    <section id="all-packages" style="padding-bottom: var(--space-4);">
+        <div class="container">
+            <div class="filter-bar" data-reveal="fade-up">
+                <div class="filter-pills">
+                    <button class="filter-pill active" data-filter="all">Semua Paket</button>
+                    <button class="filter-pill" data-filter="reguler">Reguler</button>
+                    <button class="filter-pill" data-filter="vip">VIP</button>
+                    <button class="filter-pill" data-filter="ramadhan">Ramadhan</button>
+                    <button class="filter-pill" data-filter="plus">Plus Wisata</button>
+                    <button class="filter-pill" data-filter="keluarga">Keluarga</button>
+                </div>
+                <div class="search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="packageSearch" class="form-input" placeholder="Cari paket..." />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     ALL PACKAGES GRID
+     ══════════════════════════════════════════════════════ -->
+    <section style="padding-bottom: var(--space-16);">
+        <div class="container">
+            <div class="packages-grid" id="packagesGrid">
+
+                <!-- ── PACKAGE 1: Umroh Reguler ── -->
+                <div class="pkg-card" data-category="reguler" data-reveal="fade-up" data-delay="1">
+                    <div class="pkg-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=500&q=80"
+                            alt="Umroh Reguler" loading="lazy" />
+                        <div class="seat-indicator"
+                            style="position:absolute;bottom:.75rem;left:.75rem;background:rgba(255,255,255,.95);padding:.3rem .7rem;border-radius:99px;font-size:.72rem;">
+                            <span class="seat-dot"></span><span data-seats="8"></span>
+                        </div>
+                    </div>
+                    <div class="pkg-body">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:.5rem; margin-bottom:.25rem;">
+                            <span class="caption text-emerald">Paling Populer</span>
+                            <span
+                                style="background:var(--clr-emerald-pale); color:var(--clr-emerald); font-size:.72rem; font-weight:700; padding:.2rem .6rem; border-radius:99px;">9
+                                Hari</span>
+                        </div>
+                        <h3 class="pkg-name">Umroh Reguler</h3>
+                        <div class="pkg-meta">
+                            <span class="pkg-meta-item"><i class="fa-solid fa-plane icon"></i> Garuda Indonesia</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-hotel icon"></i> Bintang 4</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-calendar icon"></i> Feb – Des 2025</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-users icon"></i> Maks. 45 Jamaah</span>
+                        </div>
+                        <div class="pkg-features">
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Visa Umroh Resmi
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Asuransi Perjalanan
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Makan 3x Sehari</div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Hotel Dekat Masjid
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Muthawif
+                                Bersertifikat</div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Ziarah Makkah &
+                                Madinah</div>
+                        </div>
+                        <div class="pkg-price">
+                            <div class="pkg-price-label">Mulai dari</div>
+                            <div style="display:flex; align-items:baseline; gap:.4rem;">
+                                <div class="pkg-price-amount">IDR 28 Jt</div>
+                                <div class="pkg-price-per">/ orang</div>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1.25rem;">
+                            <a href="contact.html" class="btn btn-outline btn-sm"
+                                style="justify-content:center;">Detail</a>
+                            <a href="booking.html?pkg=umroh-reguler" class="btn btn-primary btn-sm"
+                                style="justify-content:center;">Pesan</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── PACKAGE 2: Umroh VIP ── -->
+                <div class="pkg-card featured" data-category="vip" data-reveal="fade-up" data-delay="2">
+                    <div class="pkg-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=500&q=80"
+                            alt="Umroh VIP" loading="lazy" />
+                        <div class="pkg-badge">✦ VIP</div>
+                        <div class="seat-indicator"
+                            style="position:absolute;bottom:.75rem;left:.75rem;background:rgba(255,255,255,.95);padding:.3rem .7rem;border-radius:99px;font-size:.72rem;">
+                            <span class="seat-dot"></span><span data-seats="4"></span>
+                        </div>
+                    </div>
+                    <div class="pkg-body">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:.5rem; margin-bottom:.25rem;">
+                            <span class="caption" style="color:var(--clr-gold);">Eksklusif Premium</span>
+                            <span
+                                style="background:var(--clr-gold-pale); color:var(--clr-gold-dk); font-size:.72rem; font-weight:700; padding:.2rem .6rem; border-radius:99px;">12
+                                Hari</span>
+                        </div>
+                        <h3 class="pkg-name">Umroh VIP</h3>
+                        <div class="pkg-meta">
+                            <span class="pkg-meta-item"><i class="fa-solid fa-plane icon"></i> Saudi Airlines</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-hotel icon"></i> Bintang 5</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-calendar icon"></i> Setiap Bulan</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-users icon"></i> Maks. 20 Jamaah</span>
+                        </div>
+                        <div class="pkg-features">
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Hotel 100m Masjidil
+                                Haram</div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Business Class
+                                Tersedia</div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Private Muthawif
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Makan Premium Buffet
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> City Tour Eksklusif
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Perlengkapan Premium
+                            </div>
+                        </div>
+                        <div class="pkg-price">
+                            <div class="pkg-price-label">Mulai dari</div>
+                            <div style="display:flex; align-items:baseline; gap:.4rem;">
+                                <div class="pkg-price-amount">IDR 45 Jt</div>
+                                <div class="pkg-price-per">/ orang</div>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1.25rem;">
+                            <a href="contact.html" class="btn btn-outline btn-sm"
+                                style="justify-content:center;">Detail</a>
+                            <a href="booking.html?pkg=umroh-vip" class="btn btn-gold btn-sm"
+                                style="justify-content:center;">Pesan</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── PACKAGE 3: Umroh Ramadhan ── -->
+                <div class="pkg-card" data-category="ramadhan" data-reveal="fade-up" data-delay="3">
+                    <div class="pkg-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=500&q=80"
+                            alt="Umroh Ramadhan" loading="lazy" />
+                        <div class="pkg-badge" style="background:linear-gradient(135deg,#C53030,#E05252); color:#fff;">
+                            🌙 Ramadhan</div>
+                        <div class="seat-indicator"
+                            style="position:absolute;bottom:.75rem;left:.75rem;background:rgba(255,255,255,.95);padding:.3rem .7rem;border-radius:99px;font-size:.72rem;">
+                            <span class="seat-dot"></span><span data-seats="6"></span>
+                        </div>
+                    </div>
+                    <div class="pkg-body">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:.5rem; margin-bottom:.25rem;">
+                            <span class="caption" style="color:#C53030;">Special Season</span>
+                            <span
+                                style="background:#FFF5F5; color:#C53030; font-size:.72rem; font-weight:700; padding:.2rem .6rem; border-radius:99px;">14
+                                Hari</span>
+                        </div>
+                        <h3 class="pkg-name">Umroh Ramadhan</h3>
+                        <div class="pkg-meta">
+                            <span class="pkg-meta-item"><i class="fa-solid fa-plane icon"></i> Garuda Indonesia</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-hotel icon"></i> Bintang 4</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-calendar icon"></i> Maret 2025</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-users icon"></i> Maks. 40 Jamaah</span>
+                        </div>
+                        <div class="pkg-features">
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Sahur & Buka Bersama
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Shalat Tarawih di
+                                Masjid</div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Itikaf 10 Hari
+                                Terakhir</div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Malam Lailatul Qadar
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Bimbingan Intensif
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Diskon 15% (Promo)
+                            </div>
+                        </div>
+                        <div class="pkg-price">
+                            <div class="pkg-price-label">Mulai dari</div>
+                            <div style="display:flex; align-items:baseline; gap:.4rem; flex-wrap:wrap;">
+                                <div
+                                    style="font-family:var(--font-numeric); font-size:1.1rem; font-weight:500; color:var(--clr-gray-400); text-decoration:line-through;">
+                                    IDR 61 Jt</div>
+                                <div class="pkg-price-amount">IDR 52 Jt</div>
+                                <div class="pkg-price-per">/ orang</div>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1.25rem;">
+                            <a href="contact.html" class="btn btn-outline btn-sm"
+                                style="justify-content:center;">Detail</a>
+                            <a href="booking.html?pkg=umroh-ramadhan" class="btn btn-primary btn-sm"
+                                style="justify-content:center;">Pesan</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── PACKAGE 4: Umroh Plus Turki ── -->
+                <div class="pkg-card" data-category="plus" data-reveal="fade-up" data-delay="1">
+                    <div class="pkg-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=500&q=80"
+                            alt="Umroh Plus Turki" loading="lazy" />
+                        <div class="pkg-badge" style="background:var(--clr-navy); color:#fff;">🇹🇷 Plus Turki</div>
+                    </div>
+                    <div class="pkg-body">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:.5rem; margin-bottom:.25rem;">
+                            <span class="caption text-navy">Ibadah + Wisata</span>
+                            <span
+                                style="background:var(--clr-off-white); color:var(--clr-navy); font-size:.72rem; font-weight:700; padding:.2rem .6rem; border-radius:99px;">15
+                                Hari</span>
+                        </div>
+                        <h3 class="pkg-name">Umroh Plus Turki</h3>
+                        <div class="pkg-meta">
+                            <span class="pkg-meta-item"><i class="fa-solid fa-plane icon"></i> Turkish Airlines</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-hotel icon"></i> Bintang 4+</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-calendar icon"></i> Mar – Nov 2025</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-users icon"></i> Maks. 35 Jamaah</span>
+                        </div>
+                        <div class="pkg-features">
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Istanbul & Cappadocia
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Hagia Sophia &
+                                Topkapi</div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Visa Turki + Arab
+                                Saudi</div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> 2 Guide Lokal
+                                Indonesia</div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Hot Air Balloon (Opt)
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Makan 3x Sehari</div>
+                        </div>
+                        <div class="pkg-price">
+                            <div class="pkg-price-label">Mulai dari</div>
+                            <div style="display:flex; align-items:baseline; gap:.4rem;">
+                                <div class="pkg-price-amount">IDR 58 Jt</div>
+                                <div class="pkg-price-per">/ orang</div>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1.25rem;">
+                            <a href="contact.html" class="btn btn-outline btn-sm"
+                                style="justify-content:center;">Detail</a>
+                            <a href="booking.html?pkg=umroh-plus-turki" class="btn btn-primary btn-sm"
+                                style="justify-content:center;">Pesan</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── PACKAGE 5: Paket Keluarga ── -->
+                <div class="pkg-card" data-category="keluarga" data-reveal="fade-up" data-delay="2">
+                    <div class="pkg-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1609766857141-5b5b7428e7c2?w=500&q=80"
+                            alt="Paket Keluarga" loading="lazy" />
+                        <div class="pkg-badge" style="background:var(--clr-emerald); color:#fff;">👨‍👩‍👧 Keluarga
+                        </div>
+                    </div>
+                    <div class="pkg-body">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:.5rem; margin-bottom:.25rem;">
+                            <span class="caption text-emerald">Paket Spesial</span>
+                            <span
+                                style="background:var(--clr-emerald-pale); color:var(--clr-emerald); font-size:.72rem; font-weight:700; padding:.2rem .6rem; border-radius:99px;">10
+                                Hari</span>
+                        </div>
+                        <h3 class="pkg-name">Paket Keluarga</h3>
+                        <div class="pkg-meta">
+                            <span class="pkg-meta-item"><i class="fa-solid fa-plane icon"></i> Garuda Indonesia</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-hotel icon"></i> Bintang 4</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-calendar icon"></i> Jun – Nov 2025</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-users icon"></i> Min. 4 Orang</span>
+                        </div>
+                        <div class="pkg-features">
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Kamar Connecting
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Harga Spesial Anak
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Pembimbing Keluarga
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Aktivitas Anak
+                                Tersedia</div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Kursi Roda Tersedia
+                            </div>
+                            <div class="pkg-feature-item"><i class="fa-solid fa-circle-check"></i> Diskon Khusus Lansia
+                            </div>
+                        </div>
+                        <div class="pkg-price">
+                            <div class="pkg-price-label">Mulai dari</div>
+                            <div style="display:flex; align-items:baseline; gap:.4rem;">
+                                <div class="pkg-price-amount">IDR 26 Jt</div>
+                                <div class="pkg-price-per">/ orang</div>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1.25rem;">
+                            <a href="contact.html" class="btn btn-outline btn-sm"
+                                style="justify-content:center;">Detail</a>
+                            <a href="booking.html?pkg=paket-keluarga" class="btn btn-primary btn-sm"
+                                style="justify-content:center;">Pesan</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── PACKAGE 6: Umroh Plus Mesir (coming soon) ── -->
+                <div class="pkg-card" data-category="plus" data-reveal="fade-up" data-delay="3">
+                    <div class="pkg-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?w=500&q=80"
+                            alt="Umroh Plus Mesir" loading="lazy" />
+                        <div class="pkg-sold-out"><span>Segera Hadir</span></div>
+                        <div class="pkg-badge" style="background:var(--clr-gray-600); color:#fff;">🇪🇬 Plus Mesir</div>
+                    </div>
+                    <div class="pkg-body">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:.5rem; margin-bottom:.25rem;">
+                            <span class="caption" style="color:var(--clr-gray-400);">Coming Soon</span>
+                            <span
+                                style="background:var(--clr-gray-50); color:var(--clr-gray-400); font-size:.72rem; font-weight:700; padding:.2rem .6rem; border-radius:99px;">17
+                                Hari</span>
+                        </div>
+                        <h3 class="pkg-name" style="color:var(--clr-gray-400);">Umroh Plus Mesir</h3>
+                        <div class="pkg-meta">
+                            <span class="pkg-meta-item"><i class="fa-solid fa-plane icon"></i> EgyptAir</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-hotel icon"></i> Bintang 4+</span>
+                            <span class="pkg-meta-item"><i class="fa-solid fa-calendar icon"></i> 2026</span>
+                        </div>
+                        <p style="font-size:0.85rem; color:var(--clr-text-muted); line-height:1.65; margin-top:0.5rem;">
+                            Paket eksklusif kunjungan ke Mesir — Piramida Giza, Kairo, Alexandria — dikombinasikan
+                            dengan ibadah umroh di Tanah Suci.
+                        </p>
+                        <div style="margin-top:1.5rem;">
+                            <a href="contact.html" class="btn btn-outline"
+                                style="width:100%; justify-content:center; opacity:.7;">
+                                <i class="fa-solid fa-bell"></i> Notifikasi Saya
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /packages-grid -->
+
+            <!-- No Results -->
+            <div id="noResults" style="display:none; text-align:center; padding:4rem 0; color:var(--clr-text-muted);">
+                <div style="font-size:3rem; margin-bottom:1rem;">🔍</div>
+                <h3 style="margin-bottom:0.5rem;">Paket tidak ditemukan</h3>
+                <p style="font-size:0.9rem;">Coba kata kunci lain atau hubungi kami untuk permintaan khusus.</p>
+                <a href="contact.html" class="btn btn-primary" style="margin-top:1.5rem;">Konsultasi Langsung</a>
+            </div>
+
+            <!-- Compare toggle -->
+            <div style="text-align:center; margin-top:2.5rem;" data-reveal="fade-up">
+                <button id="compareToggle" class="btn btn-outline btn-lg">
+                    <i class="fa-solid fa-table-columns"></i> Bandingkan Semua Paket
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     COMPARE PACKAGES TABLE
+     ══════════════════════════════════════════════════════ -->
+    <section id="compareSection" style="display:none; padding-bottom: var(--space-16);">
+        <div class="container">
+            <div class="section-header center" style="margin-bottom:2rem;">
+                <h2 class="section-title">Perbandingan Paket</h2>
+                <p class="section-subtitle">Pilih paket yang paling sesuai dengan kebutuhan dan anggaran Anda.</p>
+            </div>
+            <div class="compare-wrap" data-reveal="fade-up">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th style="min-width:180px;">Fasilitas</th>
+                            <th>Reguler</th>
+                            <th class="highlight">VIP</th>
+                            <th>Ramadhan</th>
+                            <th>Plus Turki</th>
+                            <th>Keluarga</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight:600; color:var(--clr-navy);">Durasi</td>
+                            <td>9 Hari</td>
+                            <td>12 Hari</td>
+                            <td>14 Hari</td>
+                            <td>15 Hari</td>
+                            <td>10 Hari</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--clr-navy);">Maskapai</td>
+                            <td>Garuda</td>
+                            <td>Saudi Airlines</td>
+                            <td>Garuda</td>
+                            <td>Turkish</td>
+                            <td>Garuda</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--clr-navy);">Bintang Hotel</td>
+                            <td>★★★★</td>
+                            <td>★★★★★</td>
+                            <td>★★★★</td>
+                            <td>★★★★+</td>
+                            <td>★★★★</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--clr-navy);">Visa Umroh</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--clr-navy);">Asuransi</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--clr-navy);">Makan</td>
+                            <td>3x/hari</td>
+                            <td>Premium Buffet</td>
+                            <td>3x/hari</td>
+                            <td>3x/hari</td>
+                            <td>3x/hari</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--clr-navy);">Private Muthawif</td>
+                            <td class="cross">✗</td>
+                            <td class="check">✓</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                            <td class="cross">✗</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--clr-navy);">Wisata Tambahan</td>
+                            <td class="cross">✗</td>
+                            <td class="check">✓</td>
+                            <td class="cross">✗</td>
+                            <td class="check">Turki</td>
+                            <td class="cross">✗</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--clr-navy);">Perlengkapan</td>
+                            <td>Standar</td>
+                            <td>Premium</td>
+                            <td>Standar</td>
+                            <td>Standar</td>
+                            <td>Standar</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:600; color:var(--clr-navy);">Harga / orang</td>
+                            <td style="font-weight:700; color:var(--clr-emerald);">IDR 28 Jt</td>
+                            <td style="font-weight:700; color:var(--clr-gold-dk);">IDR 45 Jt</td>
+                            <td style="font-weight:700; color:var(--clr-emerald);">IDR 52 Jt</td>
+                            <td style="font-weight:700; color:var(--clr-emerald);">IDR 58 Jt</td>
+                            <td style="font-weight:700; color:var(--clr-emerald);">IDR 26 Jt</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td><a href="booking.html?pkg=umroh-reguler" class="btn btn-primary btn-sm"
+                                    style="width:100%;justify-content:center;">Pesan</a></td>
+                            <td><a href="booking.html?pkg=umroh-vip" class="btn btn-gold btn-sm"
+                                    style="width:100%;justify-content:center;">Pesan</a></td>
+                            <td><a href="booking.html?pkg=umroh-ramadhan" class="btn btn-primary btn-sm"
+                                    style="width:100%;justify-content:center;">Pesan</a></td>
+                            <td><a href="booking.html?pkg=umroh-plus-turki" class="btn btn-primary btn-sm"
+                                    style="width:100%;justify-content:center;">Pesan</a></td>
+                            <td><a href="booking.html?pkg=paket-keluarga" class="btn btn-primary btn-sm"
+                                    style="width:100%;justify-content:center;">Pesan</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     FAQ MINI
+     ══════════════════════════════════════════════════════ -->
+    <section class="section-py bg-off-white">
+        <div class="container">
+            <div class="faq-grid">
+                <!-- Left -->
+                <div data-reveal="fade-right">
+                    <div class="section-label">FAQ</div>
+                    <h2 class="section-title">Pertanyaan yang<br>Sering Ditanyakan</h2>
+                    <p class="section-subtitle" style="margin-bottom:2rem;">
+                        Tidak menemukan jawaban yang Anda cari? Hubungi tim kami via WhatsApp.
+                    </p>
+                    <a href="https://wa.me/6281234567890" class="btn btn-primary" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i> Tanya via WhatsApp
+                    </a>
+                    <div
+                        style="margin-top:2rem; padding:1.5rem; background:var(--clr-emerald-pale); border-radius:var(--radius-lg); border-left:3px solid var(--clr-emerald);">
+                        <p style="font-size:0.9rem; font-weight:600; color:var(--clr-emerald); margin-bottom:0.25rem;">
+                            💡 Tips Memilih Paket</p>
+                        <p style="font-size:0.84rem; color:var(--clr-text-secondary); line-height:1.65;">
+                            Sesuaikan paket dengan anggaran, waktu tersedia, dan tujuan ibadah Anda.
+                            Tim kami siap membantu menemukan paket terbaik secara gratis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Accordion -->
+                <div data-reveal="fade-left">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Apa saja yang sudah termasuk dalam paket umroh?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                Paket kami sudah mencakup: tiket pesawat PP, visa umroh, akomodasi hotel (sesuai paket),
+                                konsumsi 3x sehari, transportasi darat selama di Arab Saudi, muthawif/pembimbing,
+                                ziarah, dan asuransi perjalanan. Beberapa paket termasuk perlengkapan umroh.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Berapa uang muka (DP) yang harus dibayarkan?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                DP minimal adalah 30% dari total biaya paket. Sisa pembayaran dapat dilunasi paling
+                                lambat 45 hari sebelum tanggal keberangkatan. Kami menerima pembayaran via transfer bank
+                                dan tersedia cicilan 0% melalui bank-bank tertentu.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Apakah bisa daftar sendiri tanpa mahram?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                Untuk wanita di atas 45 tahun, dapat berangkat tanpa mahram asalkan bersama rombongan
+                                resmi dan memiliki surat pernyataan dari keluarga. Bagi wanita di bawah 45 tahun, wajib
+                                disertai mahram sesuai ketentuan Pemerintah Arab Saudi.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Bagaimana proses pengurusan visa umroh?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                Kami yang mengurus seluruh proses visa umroh Anda. Jamaah cukup menyerahkan dokumen yang
+                                diperlukan (paspor, KTP, KK, foto, dll) dan tim kami akan memproses visa dalam 7–14 hari
+                                kerja. Biaya visa sudah termasuk dalam paket.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Apakah ada program cicilan untuk pembayaran?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                Ya, kami menyediakan program cicilan 0% bekerjasama dengan Bank Syariah Indonesia dan
+                                beberapa bank rekanan lainnya. Cicilan tersedia hingga 24 bulan. Hubungi tim kami untuk
+                                informasi lebih lanjut tentang program cicilan.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Bagaimana jika saya ingin membatalkan keberangkatan?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                Pembatalan lebih dari 60 hari sebelum keberangkatan: pengembalian 80% dari total
+                                pembayaran. 30–60 hari: 50%. Kurang dari 30 hari: 25%. Namun, untuk kondisi darurat
+                                medis dengan surat dokter, kami akan memberikan pertimbangan khusus.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     BOTTOM CTA
+     ══════════════════════════════════════════════════════ -->
+    <section class="cta-section">
+        <div class="container" style="text-align:center;">
+            <div data-reveal="fade-up">
+                <div class="section-label"
+                    style="color:var(--clr-gold-lt); justify-content:center; margin-bottom:1rem;">
+                    Mulai Perjalanan Anda
+                </div>
+                <h2
+                    style="font-family:var(--font-heading); font-size:clamp(1.8rem,4vw,2.8rem); color:#fff; margin-bottom:1rem; line-height:1.2;">
+                    Masih Bingung Memilih Paket?
+                </h2>
+                <p
+                    style="color:rgba(255,255,255,0.7); font-size:1rem; max-width:50ch; margin:0 auto 2rem; line-height:1.75;">
+                    Konsultasikan kebutuhan Anda dengan tim kami secara gratis. Kami akan merekomendasikan
+                    paket terbaik sesuai anggaran dan jadwal Anda.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;">
+                    <a href="booking.html" class="btn btn-gold btn-lg">
+                        <i class="fa-solid fa-kaaba"></i> Pesan Sekarang
+                    </a>
+                    <a href="https://wa.me/6281234567890" class="btn btn-outline-white btn-lg" target="_blank"
+                        rel="noopener">
+                        <i class="fab fa-whatsapp"></i> Konsultasi Gratis
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="navbar-logo" style="margin-bottom:1rem;">
+                            <div class="logo-icon">☪</div>
+                            <div>
+                                <div class="logo-text">Baitullah Travel</div>
+                                <div class="logo-tagline">Premium Umroh & Spiritual Journey</div>
+                            </div>
+                        </div>
+                        <p class="footer-brand-desc">Mitra terpercaya perjalanan ibadah umroh Anda. Berizin resmi,
+                            berpengalaman 12 tahun, melayani lebih dari 10.000 jamaah.</p>
+                        <div class="footer-socials">
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                            <a href="https://wa.me/6281234567890" class="social-link"><i
+                                    class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Paket Umroh</div>
+                        <ul class="footer-links">
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh Reguler</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh VIP</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh Ramadhan</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Umroh Plus Turki</a></li>
+                            <li><a href="packages.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Paket Keluarga</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Perusahaan</div>
+                        <ul class="footer-links">
+                            <li><a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Tentang Kami</a></li>
+                            <li><a href="testimonials.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Testimoni</a></li>
+                            <li><a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-right"
+                                        style="font-size:.6rem;"></i> Kontak</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Hubungi Kami</div>
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon"><i class="fab fa-whatsapp"></i></div>
+                            <div>
+                                <div class="footer-contact-text" style="color:rgba(255,255,255,.85);font-weight:500;">
+                                    +62 812-3456-7890</div>
+                                <div class="footer-contact-text">Senin – Sabtu, 08.00 – 20.00</div>
+                            </div>
+                        </div>
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="footer-contact-text">info@baitullahtravel.co.id</div>
+                        </div>
+                        <div style="margin-top:1.25rem;">
+                            <a href="https://wa.me/6281234567890" class="btn btn-primary btn-sm" target="_blank"
+                                rel="noopener" style="width:100%;justify-content:center;">
+                                <i class="fab fa-whatsapp"></i> Chat Sekarang
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2025 Baitullah Travel. Seluruh hak cipta dilindungi undang-undang.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Kebijakan Privasi</a>
+                    <a href="#">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky WA -->
+    <div class="sticky-wa">
+        <span class="sticky-wa-label">Chat Sekarang</span>
+        <button class="sticky-wa-btn" data-phone="6281234567890"
+            data-message="Assalamu'alaikum, saya ingin bertanya tentang paket umroh." aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <!-- Sticky CTA Bar (mobile) -->
+    <div class="sticky-cta-bar">
+        <a href="https://wa.me/6281234567890" class="btn btn-outline" style="flex:1;justify-content:center;"
+            target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="booking.html" class="btn btn-primary" style="flex:1;justify-content:center;">Pesan Sekarang</a>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Countdown timer
+        (function () {
+            const deadline = new Date();
+            deadline.setDate(deadline.getDate() + 12);
+            deadline.setHours(deadline.getHours() + 8);
+            deadline.setMinutes(deadline.getMinutes() + 45);
+
+            function pad(n) { return String(n).padStart(2, '0'); }
+
+            function updateTimer() {
+                const now = new Date();
+                let diff = Math.max(0, deadline - now);
+                const d = Math.floor(diff / 86400000); diff %= 86400000;
+                const h = Math.floor(diff / 3600000); diff %= 3600000;
+                const m = Math.floor(diff / 60000); diff %= 60000;
+                const s = Math.floor(diff / 1000);
+
+                const dEl = document.getElementById('timerD');
+                const hEl = document.getElementById('timerH');
+                const mEl = document.getElementById('timerM');
+                const sEl = document.getElementById('timerS');
+
+                if (dEl) dEl.textContent = pad(d);
+                if (hEl) hEl.textContent = pad(h);
+                if (mEl) mEl.textContent = pad(m);
+                if (sEl) sEl.textContent = pad(s);
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        })();
+    </script>
+</body>
+
+</html>

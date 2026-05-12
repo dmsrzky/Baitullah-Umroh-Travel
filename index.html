@@ -25,6 +25,18 @@
             z-index: calc(var(--z-nav) + 1);
         }
 
+        /* Notif bar stays single line on mobile */
+        @media (max-width: 480px) {
+            .notif-bar {
+                font-size: 0.7rem !important;
+                padding-block: 0.5rem !important;
+                padding-inline: 2rem !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
         .notif-dismiss {
             position: absolute;
             right: 1rem;
@@ -147,9 +159,41 @@
             }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
             .hero-inner-grid {
-                padding-block: 2rem 2.5rem;
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding-top: 20px !important;
+            }
+
+            .hero-inner-grid {
+                padding-block: 0.25rem 1.25rem;
+                gap: 1rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 0.65rem !important;
+            }
+
+            .hero-cta-group .btn {
+                width: 100% !important;
+                justify-content: center !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding-top: 20px !important;
+            }
+
+            .hero-inner-grid {
+                padding-block: 0 1rem;
             }
         }
 
@@ -540,16 +584,13 @@
                 <!-- Right: Image grid -->
                 <div class="hero-img-grid hero-anim-img">
                     <div class="hi-1">
-                        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=600&q=80"
-                            alt="Jamaah Umroh" loading="eager" />
+                        <img src="assets/1.jpg" alt="Jamaah Umroh" loading="eager" />
                     </div>
                     <div class="hi-2">
-                        <img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=400&q=80"
-                            alt="Hotel Makkah" style="height:100%;" loading="eager" />
+                        <img src="assets/2.jpg" alt="Hotel Makkah" style="height:100%;" loading="eager" />
                     </div>
                     <div class="hi-3">
-                        <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=400&q=80" alt="Ka'bah"
-                            style="height:100%;" loading="eager" />
+                        <img src="assets/3.jpg" alt="Ka'bah" style="height:100%;" loading="eager" />
                     </div>
                 </div>
             </div><!-- /hero-inner-grid -->
@@ -712,8 +753,7 @@
                 <!-- Package 1: Reguler -->
                 <div class="pkg-card" data-category="reguler" data-reveal="fade-up" data-delay="1">
                     <div class="pkg-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=500&q=80"
-                            alt="Umroh Reguler" loading="lazy" />
+                        <img src="assets/2.jpg" alt="Umroh Reguler" loading="lazy" />
                         <div class="seat-indicator"
                             style="position:absolute; bottom:0.75rem; left:0.75rem; background:rgba(255,255,255,0.95); padding:0.3rem 0.7rem; border-radius:99px; font-size:0.72rem;">
                             <span class="seat-dot"></span>
@@ -753,8 +793,7 @@
                 <!-- Package 2: VIP (Featured) -->
                 <div class="pkg-card featured" data-category="vip" data-reveal="fade-up" data-delay="2">
                     <div class="pkg-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=500&q=80"
-                            alt="Umroh VIP" loading="lazy" />
+                        <img src="assets/3.jpg" alt="Umroh VIP" loading="lazy" />
                         <div class="pkg-badge">✦ VIP</div>
                         <div class="seat-indicator"
                             style="position:absolute; bottom:0.75rem; left:0.75rem; background:rgba(255,255,255,0.95); padding:0.3rem 0.7rem; border-radius:99px; font-size:0.72rem;">
@@ -937,7 +976,7 @@
                     <div class="section-label">Kata Mereka</div>
                     <h2 class="section-title" style="margin-bottom:0;">Pengalaman Jamaah<br>yang Menginspirasi</h2>
                 </div>
-                <div class="avg-rating-wrap">
+                <div class="avg-rating-wrap mobile-stack">
                     <div class="avg-rating-score">4.9</div>
                     <div>
                         <div class="rating-stars">
@@ -967,8 +1006,7 @@
                         lagi!"
                     </p>
                     <div class="testimonial-author">
-                        <img src="https://i.pravatar.cc/46?img=47" alt="Ibu Siti" class="testimonial-avatar"
-                            loading="lazy" />
+                        <img src="assets/7.jpg" alt="Ibu Siti" class="testimonial-avatar" loading="lazy" />
                         <div>
                             <div class="testimonial-name">Ibu Siti Rahayu</div>
                             <div class="testimonial-origin">Jakarta · Umroh VIP 2024</div>
@@ -988,8 +1026,7 @@
                         Tim yang professional, harga transparan, dan tidak pernah mengecewakan."
                     </p>
                     <div class="testimonial-author">
-                        <img src="https://i.pravatar.cc/46?img=12" alt="Bpk Hasan" class="testimonial-avatar"
-                            loading="lazy" />
+                        <img src="assets/7.jpg" alt="Bpk Hasan" class="testimonial-avatar" loading="lazy" />
                         <div>
                             <div class="testimonial-name">Bpk. Hasan Basri</div>
                             <div class="testimonial-origin">Surabaya · 3x Jamaah Setia</div>
@@ -1009,8 +1046,7 @@
                         lengkap. Terima kasih Baitullah Travel sudah mewujudkan impian keluarga kami!"
                     </p>
                     <div class="testimonial-author">
-                        <img src="https://i.pravatar.cc/46?img=32" alt="Keluarga Ahmad" class="testimonial-avatar"
-                            loading="lazy" />
+                        <img src="assets/7.jpg" alt="Keluarga Ahmad" class="testimonial-avatar" loading="lazy" />
                         <div>
                             <div class="testimonial-name">Keluarga Ahmad Fauzi</div>
                             <div class="testimonial-origin">Bandung · Paket Keluarga 2024</div>

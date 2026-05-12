@@ -307,22 +307,56 @@
         }
 
         @media (max-width: 768px) {
+            .story-img-wrap {
+                overflow: visible;
+            }
+
+            .story-badge {
+                position: relative;
+                left: auto;
+                top: auto;
+                display: inline-flex;
+                align-items: center;
+                gap: var(--space-3);
+                margin-top: var(--space-4);
+            }
+
+            .story-badge-num {
+                font-size: 1.5rem;
+            }
+
             .team-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
 
+            /* 2×2 grid — cleaner than single column */
             .permits-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, 1fr);
             }
 
             .values-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 480px) {
             .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Permits stay 2 col even on small phones */
+            .permits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .values-grid {
                 grid-template-columns: 1fr;
+            }
+
+            /* Team card photo smaller */
+            .team-photo {
+                width: 90px;
+                height: 90px;
             }
         }
     </style>
@@ -421,16 +455,14 @@
                 <!-- Image -->
                 <div class="story-img-wrap" data-reveal="fade-right">
                     <div class="story-img-main">
-                        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=700&q=80"
-                            alt="Tim Baitullah Travel" loading="lazy" />
+                        <img src="assets/6.jpg" alt="Tim Baitullah Travel" loading="lazy" />
                     </div>
                     <div class="story-badge">
                         <div class="story-badge-num">12+</div>
                         <div class="story-badge-label">Tahun<br>Pengalaman</div>
                     </div>
                     <div class="story-img-accent">
-                        <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=300&q=80" alt="Ka'bah"
-                            loading="lazy" />
+                        <img src="assets/4.jpg" alt="Ka'bah" loading="lazy" />
                     </div>
                 </div>
 
@@ -556,32 +588,28 @@
             </div>
             <div class="team-grid">
                 <div class="team-card" data-reveal="fade-up" data-delay="1">
-                    <img src="https://i.pravatar.cc/120?img=51" alt="H. Abdullah Syarif" class="team-photo"
-                        loading="lazy" />
+                    <img src="assets/7.jpg" alt="H. Abdullah Syarif" class="team-photo" loading="lazy" />
                     <div class="team-name">H. Abdullah Syarif</div>
                     <div class="team-role">Founder & CEO</div>
                     <p class="team-bio">Pendiri Baitullah Travel dengan visi menghadirkan umroh yang amanah dan
                         terjangkau untuk seluruh umat.</p>
                 </div>
                 <div class="team-card" data-reveal="fade-up" data-delay="2">
-                    <img src="https://i.pravatar.cc/120?img=52" alt="Hj. Aminah Rahayu" class="team-photo"
-                        loading="lazy" />
+                    <img src="assets/7.jpg" alt="Hj. Aminah Rahayu" class="team-photo" loading="lazy" />
                     <div class="team-name">Hj. Aminah Rahayu</div>
                     <div class="team-role">Direktur Operasional</div>
                     <p class="team-bio">15 tahun pengalaman di industri perjalanan umroh. Memastikan setiap detail
                         operasional berjalan sempurna.</p>
                 </div>
                 <div class="team-card" data-reveal="fade-up" data-delay="3">
-                    <img src="https://i.pravatar.cc/120?img=53" alt="Ust. Ahmad Zainuri" class="team-photo"
-                        loading="lazy" />
+                    <img src="assets/7.jpg" alt="Ust. Ahmad Zainuri" class="team-photo" loading="lazy" />
                     <div class="team-name">Ust. Ahmad Zainuri</div>
                     <div class="team-role">Kepala Pembimbing</div>
                     <p class="team-bio">Alumni Al-Azhar Kairo, berpengalaman membimbing lebih dari 50 rombongan umroh ke
                         Tanah Suci.</p>
                 </div>
                 <div class="team-card" data-reveal="fade-up" data-delay="4">
-                    <img src="https://i.pravatar.cc/120?img=54" alt="Bpk. Ridho Pratama" class="team-photo"
-                        loading="lazy" />
+                    <img src="assets/7.jpg" alt="Bpk. Ridho Pratama" class="team-photo" loading="lazy" />
                     <div class="team-name">Bpk. Ridho Pratama</div>
                     <div class="team-role">Manajer Layanan Jamaah</div>
                     <p class="team-bio">Bertanggung jawab memastikan setiap jamaah mendapatkan pengalaman terbaik dari
@@ -610,8 +638,8 @@
     <!-- ══ MISSION & VALUES ════════════════════════════════════ -->
     <section class="section-py bg-off-white">
         <div class="container">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-12);align-items:start;margin-bottom:var(--space-12);"
-                data-reveal="fade-up">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8);align-items:start;margin-bottom:var(--space-8);"
+                class="mission-vision-grid" data-reveal="fade-up">
                 <div>
                     <div class="section-label">Misi Kami</div>
                     <h2 class="section-title" style="margin-bottom:1rem;">Menghadirkan Ibadah<br>yang Sempurna</h2>

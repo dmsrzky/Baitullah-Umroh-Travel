@@ -53,9 +53,16 @@ function initNavbar() {
         document.documentElement.style.setProperty('--header-h', (notifH + navH) + 'px');
 
         // Drive hero padding-top
+        // On mobile, let CSS handle it — JS only applies on desktop
         const hero = $('.hero');
         if (hero) {
-            hero.style.paddingTop = (notifH + navH) + 'px';
+            const isMobile = window.innerWidth <= 768;
+            if (!isMobile) {
+                hero.style.paddingTop = (notifH + navH) + 'px';
+            } else {
+                // On mobile: only account for notif bar height, CSS handles navbar offset
+                hero.style.paddingTop = '';
+            }
         }
     }
 

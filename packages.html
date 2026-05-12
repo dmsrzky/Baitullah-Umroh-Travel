@@ -213,6 +213,34 @@
             .search-wrap {
                 max-width: 100%;
             }
+
+            /* Promo timer compact */
+            .promo-timer {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            /* FAQ grid full width on mobile */
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            /* Timer blocks smaller */
+            .timer-block {
+                min-width: 44px;
+                padding: 0.4rem 0.5rem;
+            }
+
+            .timer-num {
+                font-size: 1.1rem;
+            }
+
+            .timer-label {
+                font-size: 0.55rem;
+            }
         }
     </style>
 </head>
@@ -370,8 +398,7 @@
                 <!-- ── PACKAGE 1: Umroh Reguler ── -->
                 <div class="pkg-card" data-category="reguler" data-reveal="fade-up" data-delay="1">
                     <div class="pkg-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=500&q=80"
-                            alt="Umroh Reguler" loading="lazy" />
+                        <img src="assets/2.jpg" alt="Umroh Reguler" loading="lazy" />
                         <div class="seat-indicator"
                             style="position:absolute;bottom:.75rem;left:.75rem;background:rgba(255,255,255,.95);padding:.3rem .7rem;border-radius:99px;font-size:.72rem;">
                             <span class="seat-dot"></span><span data-seats="8"></span>
@@ -424,8 +451,7 @@
                 <!-- ── PACKAGE 2: Umroh VIP ── -->
                 <div class="pkg-card featured" data-category="vip" data-reveal="fade-up" data-delay="2">
                     <div class="pkg-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=500&q=80"
-                            alt="Umroh VIP" loading="lazy" />
+                        <img src="assets/3.jpg" alt="Umroh VIP" loading="lazy" />
                         <div class="pkg-badge">✦ VIP</div>
                         <div class="seat-indicator"
                             style="position:absolute;bottom:.75rem;left:.75rem;background:rgba(255,255,255,.95);padding:.3rem .7rem;border-radius:99px;font-size:.72rem;">
@@ -591,8 +617,7 @@
                 <!-- ── PACKAGE 5: Paket Keluarga ── -->
                 <div class="pkg-card" data-category="keluarga" data-reveal="fade-up" data-delay="2">
                     <div class="pkg-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1609766857141-5b5b7428e7c2?w=500&q=80"
-                            alt="Paket Keluarga" loading="lazy" />
+                        <img src="assets/4.jpg" alt="Paket Keluarga" loading="lazy" />
                         <div class="pkg-badge" style="background:var(--clr-emerald); color:#fff;">👨‍👩‍👧 Keluarga
                         </div>
                     </div>

@@ -302,6 +302,58 @@
                 flex-direction: column;
                 align-items: center;
             }
+
+            /* Platform badge full width */
+            .platform-badge {
+                width: 100%;
+                min-width: unset;
+            }
+
+            /* ── Featured testimonial: stack vertikal ── */
+            .featured-testimonial-inner {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 1.5rem !important;
+            }
+
+            .featured-rating-card {
+                display: flex !important;
+                align-items: center !important;
+                gap: 1.25rem !important;
+                text-align: left !important;
+                padding: 1rem 1.25rem !important;
+                width: 100% !important;
+            }
+
+            .featured-rating-card-main {
+                flex-shrink: 0;
+            }
+
+            .featured-rating-card-pkg {
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+                border-top: none !important;
+                padding-left: 1.25rem;
+                border-left: 1px solid rgba(255, 255, 255, 0.15);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .rating-big-score {
+                font-size: 3.5rem;
+            }
+
+            .departure-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-testimonial {
+                padding: var(--space-6) var(--space-5);
+            }
+
+            .featured-testimonial::before {
+                font-size: 8rem;
+            }
         }
     </style>
 </head>
@@ -480,8 +532,8 @@
     <section style="padding-bottom:var(--space-12);">
         <div class="container">
             <div class="featured-testimonial" data-reveal="scale">
-                <div
-                    style="display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;flex-wrap:wrap;position:relative;z-index:1;">
+                <div class="featured-testimonial-inner"
+                    style="display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;position:relative;z-index:1;">
                     <div>
                         <div style="display:flex;gap:3px;color:var(--clr-gold);margin-bottom:1.25rem;">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
@@ -497,7 +549,7 @@
                             pembimbing sabar dan ilmunya dalam, semua terasa sempurna. Tidak ragu untuk kembali lagi."
                         </p>
                         <div style="display:flex;align-items:center;gap:var(--space-4);">
-                            <img src="https://i.pravatar.cc/60?img=68" alt="Bpk. Ridwan"
+                            <img src="assets/7.jpg" alt="Bpk. Ridwan"
                                 style="width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,255,255,0.2);object-fit:cover;" />
                             <div>
                                 <div style="font-weight:700;font-size:1rem;color:#fff;">Bpk. Ridwan Kamil</div>
@@ -509,14 +561,17 @@
                             </div>
                         </div>
                     </div>
-                    <div
-                        style="text-align:center;padding:1.5rem 2rem;background:rgba(255,255,255,0.06);border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(8px);">
-                        <div
-                            style="font-family:var(--font-numeric);font-size:3rem;color:var(--clr-gold-lt);line-height:1;font-weight:600;">
-                            5.0</div>
-                        <div style="color:var(--clr-gold);font-size:1rem;margin:0.4rem 0;">★★★★★</div>
-                        <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);">Penilaian Keseluruhan</div>
-                        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1);">
+                    <div class="featured-rating-card"
+                        style="text-align:center;padding:1.5rem 2rem;background:rgba(255,255,255,0.06);border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,0.1);backdrop-filter:blur(8px);min-width:160px;">
+                        <div class="featured-rating-card-main">
+                            <div
+                                style="font-family:var(--font-numeric);font-size:3rem;color:var(--clr-gold-lt);line-height:1;font-weight:600;">
+                                5.0</div>
+                            <div style="color:var(--clr-gold);font-size:1rem;margin:0.4rem 0;">★★★★★</div>
+                            <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);">Penilaian Keseluruhan</div>
+                        </div>
+                        <div class="featured-rating-card-pkg"
+                            style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1);">
                             <div
                                 style="font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;">
                                 Paket</div>
@@ -545,8 +600,7 @@
             <div class="video-grid">
                 <!-- Video 1 -->
                 <div class="video-card" data-reveal="fade-up" data-delay="1">
-                    <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=600&q=80"
-                        alt="Video Testimoni 1" loading="lazy" />
+                    <img src="assets/2.jpg" alt="Video Testimoni 1" loading="lazy" />
                     <div class="video-play">
                         <div class="video-play-btn"><i class="fa-solid fa-play" style="margin-left:3px;"></i></div>
                     </div>
@@ -558,8 +612,7 @@
 
                 <!-- Video 2 -->
                 <div class="video-card" data-reveal="fade-up" data-delay="2">
-                    <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80"
-                        alt="Video Testimoni 2" loading="lazy" />
+                    <img src="assets/3.jpg" alt="Video Testimoni 2" loading="lazy" />
                     <div class="video-play">
                         <div class="video-play-btn"><i class="fa-solid fa-play" style="margin-left:3px;"></i></div>
                     </div>
@@ -571,7 +624,7 @@
 
                 <!-- Video 3 -->
                 <div class="video-card" data-reveal="fade-up" data-delay="3">
-                    <img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=600&q=80"
+                    <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=600&q=80"
                         alt="Video Testimoni 3" loading="lazy" />
                     <div class="video-play">
                         <div class="video-play-btn"><i class="fa-solid fa-play" style="margin-left:3px;"></i></div>
@@ -615,7 +668,7 @@
                             Tim selalu responsif menjawab pertanyaan via WhatsApp, tidak pernah lama. Pasti daftar lagi
                             tahun depan!"</p>
                         <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/46?img=47" alt="Ibu Siti" class="testimonial-avatar" />
+                            <img src="assets/7.jpg" alt="Ibu Siti" class="testimonial-avatar" />
                             <div>
                                 <div class="testimonial-name">Ibu Siti Rahayu</div>
                                 <div class="testimonial-origin">Jakarta · Umroh VIP 2024</div>
@@ -642,7 +695,7 @@
                             Konsisten dalam kualitas, hotel selalu strategis, pembimbing selalu berpengetahuan luas.
                             Tidak akan pindah ke travel lain!"</p>
                         <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/46?img=12" alt="Bpk Hasan" class="testimonial-avatar" />
+                            <img src="assets/7.jpg" alt="Bpk Hasan" class="testimonial-avatar" />
                             <div>
                                 <div class="testimonial-name">Bpk. Hasan Basri</div>
                                 <div class="testimonial-origin">Surabaya · 3× Jamaah Setia</div>
@@ -669,7 +722,7 @@
                             Shalat tarawih di Masjidil Haram, sahur bersama, buka bersama — semua terasa begitu khusyuk.
                             Jazakallah khair tim Baitullah!"</p>
                         <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/46?img=32" alt="Ibu Nurul" class="testimonial-avatar" />
+                            <img src="assets/7.jpg" alt="Ibu Nurul" class="testimonial-avatar" />
                             <div>
                                 <div class="testimonial-name">Ibu Nurul Hidayah</div>
                                 <div class="testimonial-origin">Bandung · Umroh Ramadhan 2024</div>
@@ -696,7 +749,7 @@
                             luar biasa, dilanjutkan ibadah umroh yang khusyuk. Guide-nya ramah dan informatif. Terima
                             kasih Baitullah Travel!"</p>
                         <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/46?img=55" alt="Ibu Dewi" class="testimonial-avatar" />
+                            <img src="assets/7.jpg" alt="Ibu Dewi" class="testimonial-avatar" />
                             <div>
                                 <div class="testimonial-name">Ibu Dewi Kurniasari</div>
                                 <div class="testimonial-origin">Yogyakarta · Plus Turki 2024</div>
@@ -723,7 +776,7 @@
                             berjalan lancar. Kursi roda difasilitasi, kamar di lantai bawah sesuai request, dan
                             pembimbing sangat perhatian kepada jamaah lansia."</p>
                         <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/46?img=70" alt="Ibu Mariam" class="testimonial-avatar" />
+                            <img src="assets/7.jpg" alt="Ibu Mariam" class="testimonial-avatar" />
                             <div>
                                 <div class="testimonial-name">Ibu Mariam Ningsih</div>
                                 <div class="testimonial-origin">Semarang · Umroh Reguler 2024</div>
@@ -750,7 +803,7 @@
                             merasa nyaman. Anak-anak pun senang karena ada aktivitas edukatif di sana. Harga sesuai
                             dengan kualitas yang kami dapat."</p>
                         <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/46?img=15" alt="Bpk Ahmad" class="testimonial-avatar" />
+                            <img src="assets/7.jpg" alt="Bpk Ahmad" class="testimonial-avatar" />
                             <div>
                                 <div class="testimonial-name">Keluarga Ahmad Fauzi</div>
                                 <div class="testimonial-origin">Makassar · Paket Keluarga 2024</div>
@@ -777,7 +830,7 @@
                             diurus seluruhnya oleh tim Baitullah. Saya tinggal datang ke bandara dan berangkat.
                             Pelayanan bintang 5!"</p>
                         <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/46?img=25" alt="Bpk Dedi" class="testimonial-avatar" />
+                            <img src="assets/7.jpg" alt="Bpk Dedi" class="testimonial-avatar" />
                             <div>
                                 <div class="testimonial-name">Bpk. Dedi Supriadi</div>
                                 <div class="testimonial-origin">Palembang · Umroh Reguler 2024</div>
@@ -804,7 +857,7 @@
                             selalu memastikan semua jamaah melakukan ibadah dengan benar. Itulah yang membuat Baitullah
                             Travel beda dari yang lain."</p>
                         <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/46?img=60" alt="Ibu Rini" class="testimonial-avatar" />
+                            <img src="assets/7.jpg" alt="Ibu Rini" class="testimonial-avatar" />
                             <div>
                                 <div class="testimonial-name">Ibu Rini Wulandari</div>
                                 <div class="testimonial-origin">Denpasar · Umroh VIP 2024</div>
@@ -831,7 +884,7 @@
                             sesuai yang dijanjikan di brosur. Ini yang paling saya hargai dari Baitullah Travel —
                             kejujuran dan profesionalisme mereka."</p>
                         <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/46?img=33" alt="Bpk Budi" class="testimonial-avatar" />
+                            <img src="assets/7.jpg" alt="Bpk Budi" class="testimonial-avatar" />
                             <div>
                                 <div class="testimonial-name">Bpk. Budi Santoso</div>
                                 <div class="testimonial-origin">Balikpapan · Umroh Reguler 2024</div>
@@ -873,8 +926,8 @@
 
             <div class="departure-gallery" data-reveal="fade-up">
                 <div class="dg-item tall">
-                    <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=600&q=80"
-                        alt="Jamaah berangkat" loading="lazy" style="height:100%;min-height:400px;" />
+                    <img src="assets/1.jpg" alt="Jamaah berangkat" loading="lazy"
+                        style="height:100%;min-height:400px;" />
                     <div class="dg-overlay">
                         <div class="dg-caption">Keberangkatan Februari 2024</div>
                     </div>
@@ -887,15 +940,13 @@
                     </div>
                 </div>
                 <div class="dg-item">
-                    <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=400&q=80"
-                        alt="Jamaah berdoa" loading="lazy" style="height:220px;" />
+                    <img src="assets/2.jpg" alt="Jamaah berdoa" loading="lazy" style="height:220px;" />
                     <div class="dg-overlay">
                         <div class="dg-caption">Momen Khusyuk</div>
                     </div>
                 </div>
                 <div class="dg-item">
-                    <img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=400&q=80"
-                        alt="Hotel Makkah" loading="lazy" style="height:220px;" />
+                    <img src="assets/5.jpg" alt="Hotel Makkah" loading="lazy" style="height:220px;" />
                     <div class="dg-overlay">
                         <div class="dg-caption">Hotel Bintang 5, Makkah</div>
                     </div>
@@ -908,8 +959,7 @@
                     </div>
                 </div>
                 <div class="dg-item">
-                    <img src="https://images.unsplash.com/photo-1609766857141-5b5b7428e7c2?w=400&q=80"
-                        alt="Paket keluarga" loading="lazy" style="height:220px;" />
+                    <img src="assets/3.jpg" alt="Paket keluarga" loading="lazy" style="height:220px;" />
                     <div class="dg-overlay">
                         <div class="dg-caption">Paket Keluarga 2024</div>
                     </div>
